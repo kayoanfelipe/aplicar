@@ -154,9 +154,21 @@
   @media (max-width: 700px) { h1 { font-size: 24px; line-height: 31px; letter-spacing: -0.3px; } .badge { font-size: 12px; } .btn { padding: 18px 16px; } }
   /* Sem sobretítulo (decisão do Kayoan, 04/12/2026). */
   .badge { display: none; }
+
+/* Pílula PT | EN (05/12/2026) */
+.tg-lang{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:60;display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:999px;background:rgba(245,245,245,.92);border:1px solid #d8d8db;box-shadow:0 2px 10px rgba(0,0,0,.06);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.tg-lang i{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:#111111;transition:transform .22s cubic-bezier(.4,0,.2,1)}
+.tg-lang[data-l="en"] i{transform:translateX(100%)}
+.tg-lang button{position:relative;z-index:1;appearance:none;border:0;background:none;margin:0;font:600 12px/1 Fustat,-apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:.06em;padding:7px 12px;border-radius:999px;color:#535457;cursor:pointer;transition:color .22s}
+.tg-lang button[aria-pressed="true"]{color:#f5f5f5;cursor:default}
+.tg-lang button:focus-visible{outline:2px solid #8e8f93;outline-offset:1px}
+@media (prefers-reduced-motion:reduce){.tg-lang i,.tg-lang button{transition:none}}
+.tg-lang.parado i,.tg-lang.parado button{transition:none}
+@media print{.tg-lang{display:none}}
 </style>
 </head>
 <body>
+<div class="tg-lang" id="tgLang" role="group" aria-label="Idioma / Language" data-noi18n><i aria-hidden="true"></i><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
 <header><span class="brand" aria-label="The Group"><span class="logo"></span><span class="badge">Membros por convocação</span></span></header>
 
 <main>
@@ -249,6 +261,105 @@
 <footer>The Group © 2026</footer>
 
 <script>
+
+const TG_LANG = (() => {
+  const q = new URLSearchParams(location.search).get('lang');
+  const nosso = /(^|\.)ogrupo\.com\.br$/.test(location.hostname);
+  const salva = l => { try { document.cookie = `tg_lang=${l}; path=/; max-age=31536000; SameSite=Lax${nosso ? '; domain=.ogrupo.com.br' : ''}`; } catch (_) {} };
+  let lang = 'pt';
+  if (q === 'en' || q === 'pt') { lang = q; salva(q); }
+  else { const m = document.cookie.match(/(?:^|; )tg_lang=(pt|en)/); if (m) lang = m[1]; }
+  const orig = new WeakMap(), ATTR = ['placeholder', 'aria-label', 'title'];
+  let dict = {}, depois = [];
+  function aplica(root = document.body) {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = w.nextNode())) {
+      const p = n.parentElement;
+      if (!p || p.closest('script,style,[data-noi18n]')) continue;
+      if (!orig.has(n)) orig.set(n, n.nodeValue);
+      const pt = orig.get(n), k = pt.trim();
+      if (!k) continue;
+      const v = lang === 'en' && dict[k] != null ? pt.replace(k, dict[k]) : pt;
+      if (n.nodeValue !== v) n.nodeValue = v;
+    }
+    root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(el => {
+      if (el.closest('[data-noi18n]')) return;
+      ATTR.forEach(a => {
+        if (!el.hasAttribute(a)) return;
+        const key = 'data-pt-' + a;
+        if (!el.hasAttribute(key)) el.setAttribute(key, el.getAttribute(a));
+        const pt = el.getAttribute(key);
+        el.setAttribute(a, lang === 'en' && dict[pt] != null ? dict[pt] : pt);
+      });
+    });
+  }
+  function pinta() {
+    const p = document.getElementById('tgLang'); if (!p) return;
+    p.dataset.l = lang;
+    p.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'));
+  }
+  function troca(l) {
+    if (l === lang) return;
+    lang = l; salva(l);
+    document.documentElement.lang = l === 'en' ? 'en' : 'pt-BR';
+    aplica(); pinta(); depois.forEach(f => { try { f(l); } catch (_) {} });
+  }
+  function inicia(d, aoTrocar) {
+    dict = d || {}; if (aoTrocar) depois.push(aoTrocar);
+    document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
+    const p = document.getElementById('tgLang');
+    if (p) p.addEventListener('click', e => { const b = e.target.closest('[data-lang]'); if (b) troca(b.dataset.lang); });
+    // Ao abrir, a pílula já nasce no lugar certo (sem deslizar); a animação vale só para a troca.
+    if (p) { p.classList.add('parado'); setTimeout(() => p.classList.remove('parado'), 60); }
+    pinta(); if (lang === 'en') aplica();
+    depois.forEach(f => { try { f(lang); } catch (_) {} });
+  }
+  return { inicia, aplica, en: () => lang === 'en', get lang() { return lang; } };
+})();
+const T = (pt, en) => TG_LANG.en() ? en : pt;
+const TG_DICT = {
+"Membros por convocação": "Membership by invitation only",
+"Raio-x do The Group": "The Group Snapshot",
+"O grupo está levantando os números dos membros para buscar condições melhores com plataformas de pagamento e cartão. São 5 perguntas, e a pesquisa é anônima: os dados só aparecem somados.": "The group is gathering members' numbers to negotiate better terms with payment platforms and card providers. There are 5 questions, and the survey is anonymous: data only shows up in aggregate.",
+"Responder": "Start",
+"Voltar": "Back",
+"Continuar": "Continue",
+"Enviar": "Submit",
+"Pular": "Skip",
+"Pular e enviar": "Skip and submit",
+"Quanto você investe em tráfego por mês?": "How much do you spend on ads per month?",
+"Escolha uma faixa.": "Pick a range.",
+"Até R$ 50 mil": "Up to US$ 50k",
+"R$ 50 mil a R$ 200 mil": "US$ 50k to US$ 200k",
+"R$ 200 mil a R$ 1 milhão": "US$ 200k to US$ 1M",
+"R$ 1 milhão a R$ 5 milhões": "US$ 1M to US$ 5M",
+"Mais de R$ 5 milhões": "Over US$ 5M",
+"Não rodo tráfego pago": "I don't run paid ads",
+"Em quais plataformas você anuncia?": "Which platforms do you advertise on?",
+"Pode marcar mais de uma.": "Select all that apply.",
+"Outras": "Others",
+"Como você paga essas plataformas?": "How do you pay these platforms?",
+"Cartão de banco brasileiro": "Brazilian bank card",
+"Cartão internacional ou em dólar": "International or USD card",
+"Pix ou boleto": "Pix or boleto",
+"Outro": "Other",
+"Usa conta ou cartão em dólar? Qual?": "Do you use a USD account or card? Which one?",
+"Não uso": "I don't",
+"Sua operação vende para fora do Brasil?": "Does your business sell outside Brazil?",
+"Escolha uma.": "Pick one.",
+"Sim": "Yes",
+"Não": "No",
+"Pretendo vender": "Planning to",
+"Escolha uma. Se preferir, pode pular.": "Pick one. You can skip this one if you like.",
+"Pode marcar mais de uma. Se preferir, pode pular.": "Select all that apply. You can skip this one if you like.",
+"Resposta registrada. Obrigado.": "Response recorded. Thank you.",
+"Pode fechar esta página.": "You can close this page now.",
+"Não foi possível enviar. Confira a internet e toque de novo na resposta.": "We couldn't send it. Check your internet and tap your answer again.",
+"Não foi possível enviar. Confira a internet e tente de novo.": "We couldn't send it. Check your internet and try again.",
+"Muitas respostas agora. Tente de novo em alguns minutos.": "Too many responses right now. Please try again in a few minutes.",
+"Esta pesquisa já foi encerrada.": "This survey has closed."
+};
 (async () => {
   const SUPABASE_URL = 'https://kqucpivagntlmukfghhg.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_yFxha4btvFg2bftRPaPhTA_kZgUNhAV';
@@ -267,6 +378,7 @@
     if (res.ok) { const j = await res.json(); if (j && j.id && Array.isArray(j.perguntas) && j.perguntas.length) atual = j; }
   } catch {}
   if (atual) generica(atual); else raioX();
+  TG_LANG.inicia(TG_DICT, () => { if (!atual) document.title = T('Raio-x · The Group', 'The Group Snapshot · The Group'); });
   main.style.visibility = '';
 
   function raioX() {
@@ -285,6 +397,7 @@
     if (n) { p.classList.remove('hide'); $('#barfill').style.width = (n / TOTAL * 100) + '%'; $('#count').textContent = `${n} de ${TOTAL}`; }
     else p.classList.add('hide');
     window.scrollTo(0, 0);
+    TG_LANG.aplica();
   }
   const go = id => { trail.push(id); show(id); };
   const back = () => { if (trail.length > 1) { trail.pop(); show(trail[trail.length - 1], true); } };
@@ -327,6 +440,7 @@
 
   async function enviar() {
     const err = $('#formerr'); err.classList.remove('on');
+    if (['localhost', '127.0.0.1'].includes(location.hostname)) { trail.length = 0; trail.push('ok'); show('ok'); return; }
     const semTrafego = r.trafego === 'nao_roda';
     try {
       const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/responder_raio_x`, {
@@ -345,7 +459,7 @@
       trail.length = 0; trail.push('ok'); show('ok');
     } catch (ex) {
       err.textContent = /Muitas respostas/.test(ex.message) ? ex.message : 'Não foi possível enviar. Confira a internet e toque de novo na resposta.';
-      err.classList.add('on');
+      err.classList.add('on'); TG_LANG.aplica();
       r.vende_fora = null; marcar('vende_fora');
     }
   }
@@ -407,6 +521,7 @@
         }
       } else pr.classList.add('hide');
       window.scrollTo(0, 0);
+      TG_LANG.aplica();
     }
     const go = id => { trail.push(id); show(id); };
     const avancar = i => { const j = proxima(i); if (j === -1) enviar(i); else go('g' + j); };
@@ -449,6 +564,7 @@
     async function enviar(i) {
       const err = i >= 0 ? $(`[data-gerr="${i}"]`) : null;
       if (err) err.classList.remove('on');
+      if (['localhost', '127.0.0.1'].includes(location.hostname)) { trail.length = 0; trail.push('ok'); show('ok'); return; }
       const respostas = {};
       visiveis().forEach(j => { const v = A[Q[j].k]; if (Array.isArray(v) ? v.length : v) respostas[Q[j].k] = v; });
       try {
@@ -463,7 +579,8 @@
       } catch (ex) {
         const m = ex.message || '';
         const txt = /^(Responda:|Opção inválida|Esta pesquisa já foi encerrada|Muitas respostas)/.test(m) ? m : 'Não foi possível enviar. Confira a internet e tente de novo.';
-        if (err) { err.textContent = txt; err.classList.add('on'); } else alert(txt);
+        const txtL = TG_LANG.en() ? txt.replace(/^Responda: /, 'Please answer: ').replace(/^Opção inválida em: /, 'Invalid option in: ') : txt;
+        if (err) { err.textContent = txtL; err.classList.add('on'); TG_LANG.aplica(); } else alert(txtL);
         if (i >= 0 && !Q[i].multi) { delete A[Q[i].k]; marcar(i); }
       }
     }
