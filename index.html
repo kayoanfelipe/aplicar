@@ -162,6 +162,17 @@
   @media (max-width: 700px) { h1 { font-size: 24px; line-height: 31px; letter-spacing: -0.3px; } .badge { font-size: 12px; } .btn { padding: 18px 16px; } }
   /* Sem sobretítulo (decisão do Kayoan, 04/12/2026). */
   .badge { display: none; }
+
+/* Pílula PT | EN (05/12/2026) */
+.tg-lang{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:60;display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:999px;background:rgba(245,245,245,.92);border:1px solid #d8d8db;box-shadow:0 2px 10px rgba(0,0,0,.06);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.tg-lang i{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:#111111;transition:transform .22s cubic-bezier(.4,0,.2,1)}
+.tg-lang[data-l="en"] i{transform:translateX(100%)}
+.tg-lang button{position:relative;z-index:1;appearance:none;border:0;background:none;margin:0;font:600 12px/1 Fustat,-apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:.06em;padding:7px 12px;border-radius:999px;color:#535457;cursor:pointer;transition:color .22s}
+.tg-lang button[aria-pressed="true"]{color:#f5f5f5;cursor:default}
+.tg-lang button:focus-visible{outline:2px solid #8e8f93;outline-offset:1px}
+@media (prefers-reduced-motion:reduce){.tg-lang i,.tg-lang button{transition:none}}
+.tg-lang.parado i,.tg-lang.parado button{transition:none}
+@media print{.tg-lang{display:none}}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -183,12 +194,13 @@ src="https://www.facebook.com/tr?id=1908489860526169&ev=PageView&noscript=1"
 <!-- End Meta Pixel Code -->
 </head>
 <body>
-<header style="flex-direction:column;align-items:center"><a class="brand" href="https://ogrupo.com.br" aria-label="The Group"><span class="logo"></span><span class="badge">Membros por convocação</span></a><div class="selo-convite" id="selo-convite"></div></header>
+<div class="tg-lang" id="tgLang" role="group" aria-label="Idioma / Language" data-noi18n><i aria-hidden="true"></i><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+<header style="flex-direction:column;align-items:center"><a class="brand" href="https://ogrupo.com.br" aria-label="The Group"><span class="logo"></span><span class="badge">Membros por convocação</span></a><div class="selo-convite" id="selo-convite" data-noi18n></div></header>
 
 <main>
   <div class="progress" id="progress" aria-hidden="true">
     <div class="bar"><i id="barfill"></i></div>
-    <div class="count" id="count">1 de 6</div>
+    <div class="count" id="count" data-noi18n>1 de 6</div>
   </div>
 
   <!-- 1 -->
@@ -200,7 +212,7 @@ src="https://www.facebook.com/tr?id=1908489860526169&ev=PageView&noscript=1"
       <button class="opt optm" data-m="mercados" data-v="nutra" aria-pressed="false">Nutra <span class="box"><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
       <button class="opt optm" data-m="mercados" data-v="saas" aria-pressed="false">SaaS <span class="box"><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
       <button class="opt optm" data-m="mercados" data-v="app" aria-pressed="false">Aplicativos <span class="box"><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
-      <button class="opt optm" data-m="mercados" data-v="dtc" aria-pressed="false">DTC Brand <span class="box"><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
+      <button class="opt optm" data-m="mercados" data-v="dtc" aria-pressed="false">DTC Brands <span class="box"><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
       <button class="opt optm" data-m="mercados" data-v="nenhum" aria-pressed="false">Nenhum desses <span class="box"><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
     </div>
     <div class="actions"><button class="btn" id="mercados-ok" disabled>Continuar</button></div>
@@ -294,7 +306,7 @@ src="https://www.facebook.com/tr?id=1908489860526169&ev=PageView&noscript=1"
       <div>
         <div class="input"><textarea id="contribuicao_texto" rows="3" maxlength="300" placeholder="Ex.: estruturar oferta, escalar tráfego no Meta, montar operação lá fora"></textarea></div>
         <div class="err" id="e-contribuicao_texto">Escreva pelo menos uma frase curta.</div>
-        <div class="conta" id="conta-contribuicao_texto">0 de 300</div>
+        <div class="conta" id="conta-contribuicao_texto" data-noi18n>0 de 300</div>
       </div>
       <div class="actions" style="margin-top:8px"><button class="btn" type="submit">Continuar</button></div>
     </form>
@@ -319,7 +331,7 @@ src="https://www.facebook.com/tr?id=1908489860526169&ev=PageView&noscript=1"
       <div>
         <label for="wa">WhatsApp</label>
         <div class="input">
-          <label class="pais" id="pais-label" aria-label="País"><span id="pais-cod">+55</span>
+          <label class="pais" id="pais-label" aria-label="País"><span id="pais-cod" data-noi18n>+55</span>
             <select id="pais" aria-label="País do WhatsApp">
               <option value="55" selected>Brasil (+55)</option>
               <option value="351">Portugal (+351)</option>
@@ -340,7 +352,7 @@ src="https://www.facebook.com/tr?id=1908489860526169&ev=PageView&noscript=1"
           <input id="ddi" class="ddi" type="tel" inputmode="numeric" placeholder="+ código" maxlength="5" hidden aria-label="Código do país">
           <input id="wa" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(11) 99999-0000" maxlength="22">
         </div>
-        <div class="err" id="e-wa">Confira o número, com DDD.</div>
+        <div class="err" id="e-wa" data-noi18n>Confira o número, com DDD.</div>
       </div>
       <div>
         <label for="email">E-mail</label>
@@ -349,8 +361,8 @@ src="https://www.facebook.com/tr?id=1908489860526169&ev=PageView&noscript=1"
       </div>
       <div class="hp" aria-hidden="true"><input id="site" tabindex="-1" autocomplete="off"></div>
       <div class="actions">
-        <button class="btn" type="submit" id="send">Enviar aplicação</button>
-        <div class="formerr" id="formerr"></div>
+        <button class="btn" type="submit" id="send" data-noi18n>Enviar aplicação</button>
+        <div class="formerr" id="formerr" data-noi18n></div>
       </div>
     </form>
     <button class="backlink" data-back>Voltar</button>
@@ -359,8 +371,8 @@ src="https://www.facebook.com/tr?id=1908489860526169&ev=PageView&noscript=1"
   <!-- Recebida -->
   <section class="step end" data-step="ok">
     <div class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-    <h1 id="ok-title">Aplicação recebida.</h1>
-    <p class="sub">O Kayoan analisa cada aplicação pessoalmente. Se o seu perfil fizer sentido para o grupo, ele fala com você pelo WhatsApp em até 7 dias.</p>
+    <h1 id="ok-title" data-noi18n>Aplicação recebida.</h1>
+    <p class="sub" id="ok-sub" data-noi18n>O Kayoan analisa cada aplicação pessoalmente. Se o seu perfil se conectar com o grupo, ele fala com você pelo WhatsApp em até 7 dias.</p>
     <div class="actions" style="margin-top:4px">
       <a class="btn ghost" href="https://ogrupo.com.br">Voltar ao site</a>
     </div>
@@ -401,6 +413,144 @@ src="https://www.facebook.com/tr?id=1908489860526169&ev=PageView&noscript=1"
 <footer>The Group © 2026</footer>
 
 <script>
+
+const TG_LANG = (() => {
+  const q = new URLSearchParams(location.search).get('lang');
+  const nosso = /(^|\.)ogrupo\.com\.br$/.test(location.hostname);
+  const salva = l => { try { document.cookie = `tg_lang=${l}; path=/; max-age=31536000; SameSite=Lax${nosso ? '; domain=.ogrupo.com.br' : ''}`; } catch (_) {} };
+  let lang = 'pt';
+  if (q === 'en' || q === 'pt') { lang = q; salva(q); }
+  else { const m = document.cookie.match(/(?:^|; )tg_lang=(pt|en)/); if (m) lang = m[1]; }
+  const orig = new WeakMap(), ATTR = ['placeholder', 'aria-label', 'title'];
+  let dict = {}, depois = [];
+  function aplica(root = document.body) {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = w.nextNode())) {
+      const p = n.parentElement;
+      if (!p || p.closest('script,style,[data-noi18n]')) continue;
+      if (!orig.has(n)) orig.set(n, n.nodeValue);
+      const pt = orig.get(n), k = pt.trim();
+      if (!k) continue;
+      const v = lang === 'en' && dict[k] != null ? pt.replace(k, dict[k]) : pt;
+      if (n.nodeValue !== v) n.nodeValue = v;
+    }
+    root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(el => {
+      if (el.closest('[data-noi18n]')) return;
+      ATTR.forEach(a => {
+        if (!el.hasAttribute(a)) return;
+        const key = 'data-pt-' + a;
+        if (!el.hasAttribute(key)) el.setAttribute(key, el.getAttribute(a));
+        const pt = el.getAttribute(key);
+        el.setAttribute(a, lang === 'en' && dict[pt] != null ? dict[pt] : pt);
+      });
+    });
+  }
+  function pinta() {
+    const p = document.getElementById('tgLang'); if (!p) return;
+    p.dataset.l = lang;
+    p.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'));
+  }
+  function troca(l) {
+    if (l === lang) return;
+    lang = l; salva(l);
+    document.documentElement.lang = l === 'en' ? 'en' : 'pt-BR';
+    aplica(); pinta(); depois.forEach(f => { try { f(l); } catch (_) {} });
+  }
+  function inicia(d, aoTrocar) {
+    dict = d || {}; if (aoTrocar) depois.push(aoTrocar);
+    document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
+    const p = document.getElementById('tgLang');
+    if (p) p.addEventListener('click', e => { const b = e.target.closest('[data-lang]'); if (b) troca(b.dataset.lang); });
+    // Ao abrir, a pílula já nasce no lugar certo (sem deslizar); a animação vale só para a troca.
+    if (p) { p.classList.add('parado'); setTimeout(() => p.classList.remove('parado'), 60); }
+    pinta(); if (lang === 'en') aplica();
+    depois.forEach(f => { try { f(lang); } catch (_) {} });
+  }
+  return { inicia, aplica, en: () => lang === 'en', get lang() { return lang; } };
+})();
+const T = (pt, en) => TG_LANG.en() ? en : pt;
+const TG_DICT = {
+"Membros por convocação": "Membership by invitation only",
+"Voltar": "Back",
+"Continuar": "Continue",
+"Voltar ao site": "Back to the website",
+"Em poucas palavras.": "Just a few words.",
+"Escreva pelo menos duas letras.": "Please enter at least two letters.",
+"Em qual mercado você atua?": "Which market are you in?",
+"Pode marcar mais de um.": "Select all that apply.",
+"Infoproduto": "Info products",
+"Aplicativos": "Apps",
+"Nenhum desses": "None of these",
+"Qual é o seu papel na operação?": "What's your role in the business?",
+"Ex.: dono, sócio, CEO": "E.g. owner, partner, CEO",
+"Quanto a sua operação fatura por mês?": "What's your business's monthly revenue?",
+"Uma faixa aproximada já basta.": "A rough range is fine.",
+"6 dígitos+": "6 figures+",
+"A partir de R$ 100 mil": "From US$ 100k",
+"7 dígitos+": "7 figures+",
+"A partir de R$ 1 milhão": "From US$ 1M",
+"8 dígitos+": "8 figures+",
+"A partir de R$ 10 milhões": "From US$ 10M",
+"Abaixo de R$ 100 mil": "Under US$ 100k",
+"Quanto a sua operação já faturou no total?": "How much revenue has your business made in total?",
+"Somando tudo, desde o começo.": "Everything combined, since day one.",
+"Mais de 7 dígitos": "Over 7 figures",
+"R$ 1 milhão ou mais": "US$ 1M or more",
+"Mais de 8 dígitos": "Over 8 figures",
+"R$ 10 milhões ou mais": "US$ 10M or more",
+"Mais de 9 dígitos": "Over 9 figures",
+"R$ 100 milhões ou mais": "US$ 100M or more",
+"Mais de 10 dígitos": "Over 10 figures",
+"R$ 1 bilhão ou mais": "US$ 1B or more",
+"O que você opera hoje?": "What are you running today?",
+"Ex.: 8 experts rodando quiz, VSL e lançamento pago, ou 3 marcas de suplementos": "E.g. 8 experts running quizzes, VSLs and paid launches, or 3 supplement brands",
+"O que você pode agregar ao grupo com o que sabe hoje?": "What can you bring to the group with what you know today?",
+"Conte em poucas palavras no que você pode ajudar os membros.": "Tell us briefly how you can help other members.",
+"Ex.: estruturar oferta, escalar tráfego no Meta, montar operação lá fora": "E.g. building offers, scaling Meta ads, expanding into new countries",
+"Escreva pelo menos uma frase curta.": "Please write at least a short sentence.",
+"Como você chegou até o The Group?": "How did you hear about The Group?",
+"Indicação de um membro ajuda, mas não é obrigatória.": "A referral from a member helps, but isn't required.",
+"Indicação de um membro": "Referred by a member",
+"Em um evento": "At an event",
+"Outro caminho": "Somewhere else",
+"Quem indicou você?": "Who referred you?",
+"O nome do membro, como você conhece.": "The member's name, as you know them.",
+"Nome do membro": "Member's name",
+"Como falamos com você?": "How can we reach you?",
+"A última etapa é uma conversa com o Kayoan. Seus dados ficam só com ele.": "The last step is a conversation with Kayoan. Your details stay with him.",
+"Nome": "Name",
+"Seu nome": "Your name",
+"seuperfil": "yourhandle",
+"E-mail": "Email",
+"voce@empresa.com": "you@company.com",
+"País": "Country",
+"País do WhatsApp": "WhatsApp country",
+"Código do país": "Country code",
+"+ código": "+ code",
+"Brasil (+55)": "Brazil (+55)",
+"Estados Unidos e Canadá (+1)": "United States and Canada (+1)",
+"Paraguai (+595)": "Paraguay (+595)",
+"Uruguai (+598)": "Uruguay (+598)",
+"Colômbia (+57)": "Colombia (+57)",
+"México (+52)": "Mexico (+52)",
+"Espanha (+34)": "Spain (+34)",
+"Reino Unido (+44)": "United Kingdom (+44)",
+"Irlanda (+353)": "Ireland (+353)",
+"Emirados Árabes (+971)": "United Arab Emirates (+971)",
+"Outro país": "Other country",
+"Escreva seu nome.": "Please enter your name.",
+"Confira o @ do seu Instagram.": "Please check your Instagram handle.",
+"Confira o e-mail.": "Please check your email.",
+"Este convite já foi usado.": "This invite has already been used.",
+"A aplicação deste convite já foi enviada. Se precisar de ajuda, fale com quem convidou você.": "The application for this invite has already been submitted. If you need help, reach out to the person who invited you.",
+"Este convite não está disponível.": "This invite isn't available.",
+"Confira o link com quem convidou você.": "Please double-check the link with the person who invited you.",
+"Obrigado pelo interesse.": "Thanks for your interest.",
+"Hoje o grupo reúne quem escala infoprodutos, nutracêuticos, SaaS, aplicativos e DTC Brands. Se a sua operação entrar em um desses mercados, aplique de novo.": "Right now, the group brings together people scaling info products, nutra, SaaS, apps and DTC brands. If your business moves into one of these markets, apply again.",
+"Obrigado pela sinceridade.": "Thanks for being upfront.",
+"Hoje o grupo é formado por operações que já faturam a partir de 6 dígitos por mês. Quando chegar lá, aplique de novo. Vamos gostar de conhecer você.": "Right now, the group is made up of businesses already making 6 figures or more a month. When you get there, apply again. We'd love to meet you."
+};
 (() => {
   const SUPABASE_URL = 'https://kqucpivagntlmukfghhg.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_yFxha4btvFg2bftRPaPhTA_kZgUNhAV';
@@ -427,7 +577,7 @@ src="https://www.facebook.com/tr?id=1908489860526169&ev=PageView&noscript=1"
     if (n) {
       p.classList.remove('hide');
       $('#barfill').style.width = (n / totalEtapas() * 100) + '%';
-      $('#count').textContent = `${n} de ${totalEtapas()}`;
+      $('#count').textContent = T(`${n} de ${totalEtapas()}`, `${n} of ${totalEtapas()}`);
     } else {
       p.classList.add('hide');
     }
@@ -463,7 +613,9 @@ src="https://www.facebook.com/tr?id=1908489860526169&ev=PageView&noscript=1"
     show(trail[trail.length - 1], true);
   }
 
+  const local = ['localhost', '127.0.0.1'].includes(location.hostname), demo = local ? params.get('demo') : null;
   async function inicio() {
+    if (demo) { convidadoPor = demo; $('#selo-convite').classList.add('on'); show('1'); return; } // os textos entram no TG_LANG.inicia, no fim
     if (!tokenConvite) { show('1'); marcaEtapa('1'); return; }
     const main = $('main'); main.style.visibility = 'hidden';
     let st = 'invalido';
@@ -475,13 +627,30 @@ src="https://www.facebook.com/tr?id=1908489860526169&ev=PageView&noscript=1"
     } catch {}
     if (st === 'ok') {
       const selo = $('#selo-convite');
-      selo.innerHTML = 'Convidado por <b></b>'; selo.querySelector('b').textContent = convidadoPor; selo.classList.add('on');
-      $('.step[data-step="ok"] .sub').textContent = 'Se for aprovada, o Kayoan fala com você pelo WhatsApp.';
+      selo.classList.add('on'); textos();
       show('1'); marcaEtapa('1');
     } else {
       trail.length = 0; trail.push(st === 'usado' ? 'conv-usado' : 'conv-invalido'); show(trail[0]);
     }
     main.style.visibility = '';
+  }
+  // Textos que dependem do idioma e do estado (convidado, nome, contador). Roda ao abrir e a cada troca.
+  let primeiroNome = '';
+  function textos() {
+    const selo = $('#selo-convite');
+    if (convidadoPor) { selo.innerHTML = T('Convidado por ', 'Invited by ') + '<b></b>'; selo.querySelector('b').textContent = convidadoPor; }
+    $('#ok-title').textContent = primeiroNome ? T(`Aplicação recebida, ${primeiroNome}.`, `Application received, ${primeiroNome}.`) : T('Aplicação recebida.', 'Application received.');
+    $('#ok-sub').textContent = convidadoPor ? T('Se for aprovada, o Kayoan fala com você pelo WhatsApp.', "If it's approved, Kayoan will reach out on WhatsApp.")
+      : T('O Kayoan analisa cada aplicação pessoalmente. Se o seu perfil se conectar com o grupo, ele fala com você pelo WhatsApp em até 7 dias.', "Kayoan personally reviews every application. If your profile connects with the group, he'll reach out on WhatsApp within 7 days.");
+    const atual = $('.step.on'), n = atual && atual.dataset.n && convidadoPor && atual.dataset.step === '6' ? '7' : atual && atual.dataset.n;
+    if (n) $('#count').textContent = T(`${n} de ${totalEtapas()}`, `${n} of ${totalEtapas()}`);
+    const btn = $('#send'); btn.textContent = btn.disabled ? T('Enviando…', 'Sending…') : T('Enviar aplicação', 'Submit application');
+    const ta = $('#contribuicao_texto'); $('#conta-contribuicao_texto').textContent = T(`${ta.value.length} de ${ta.maxLength}`, `${ta.value.length} of ${ta.maxLength}`);
+    $('#pais-cod').textContent = pais.value === 'outro' ? T('Outro', 'Other') : '+' + pais.value;
+    wa.setAttribute('placeholder', ehBrasil() ? '(11) 99999-0000' : T('Número com código de área', 'Number with area code'));
+    document.title = T('Aplicar · The Group', 'Apply · The Group');
+    if ($('#e-wa').classList.contains('on')) check(); else $('#e-wa').textContent = T('Confira o número, com DDD.', 'Please check the number, including the area code.');
+    if ($('#formerr').classList.contains('on')) $('#formerr').classList.remove('on');
   }
   inicio();
 
@@ -547,7 +716,7 @@ src="https://www.facebook.com/tr?id=1908489860526169&ev=PageView&noscript=1"
   document.querySelectorAll('.input textarea').forEach(ta => ta.addEventListener('input', () => {
     ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px';
     const conta = $('#conta-' + ta.id);
-    if (conta) conta.textContent = `${ta.value.length} de ${ta.maxLength}`;
+    if (conta) conta.textContent = T(`${ta.value.length} de ${ta.maxLength}`, `${ta.value.length} of ${ta.maxLength}`);
   }));
 
   // WhatsApp: país (Brasil por padrão) + número. No Brasil, máscara e o 9 depois do DDD.
@@ -565,9 +734,9 @@ src="https://www.facebook.com/tr?id=1908489860526169&ev=PageView&noscript=1"
   wa.addEventListener('input', () => { if (ehBrasil()) mascaraBR(); });
   pais.addEventListener('change', () => {
     const outro = pais.value === 'outro';
-    $('#pais-cod').textContent = outro ? 'Outro' : '+' + pais.value;
+    $('#pais-cod').textContent = outro ? T('Outro', 'Other') : '+' + pais.value;
     ddi.hidden = !outro;
-    wa.placeholder = ehBrasil() ? '(11) 99999-0000' : 'Número com código de área';
+    wa.setAttribute('placeholder', ehBrasil() ? '(11) 99999-0000' : T('Número com código de área', 'Number with area code'));
     if (ehBrasil()) mascaraBR(); else wa.value = wa.value.replace(/[^\d ]/g, '');
     wa.closest('.input').classList.remove('bad'); $('#e-wa').classList.remove('on');
     (outro ? ddi : wa).focus();
@@ -581,16 +750,16 @@ src="https://www.facebook.com/tr?id=1908489860526169&ev=PageView&noscript=1"
     let d = wa.value.replace(/\D/g, '');
     if (ehBrasil()) {
       if (d.length > 11 && d.startsWith('55')) d = d.slice(2);
-      if (d.length === 10 || (d.length === 11 && d[2] !== '9')) return { erro: 'Número incorreto: falta o 9 depois do DDD.' };
-      if (d.length !== 11) return { erro: 'Confira o número, com DDD.' };
+      if (d.length === 10 || (d.length === 11 && d[2] !== '9')) return { erro: T('Número incorreto: falta o 9 depois do DDD.', 'Wrong number: the 9 after the area code is missing.') };
+      if (d.length !== 11) return { erro: T('Confira o número, com DDD.', 'Please check the number, including the area code.') };
       return { whats: '+55' + d };
     }
     const cod = pais.value === 'outro' ? ddi.value.replace(/\D/g, '') : pais.value;
-    if (!cod) return { erro: 'Escreva o código do país.' };
+    if (!cod) return { erro: T('Escreva o código do país.', 'Please enter the country code.') };
     if (d.startsWith(cod) && d.length > cod.length + 6) d = d.slice(cod.length);
     d = d.replace(/^0+/, '');
     const total = cod.length + d.length;
-    if (d.length < 6 || total < 10 || total > 15) return { erro: 'Confira o número, com código de área.' };
+    if (d.length < 6 || total < 10 || total > 15) return { erro: T('Confira o número, com código de área.', 'Please check the number, including the area code.') };
     return { whats: '+' + cod + d };
   };
 
@@ -626,16 +795,15 @@ src="https://www.facebook.com/tr?id=1908489860526169&ev=PageView&noscript=1"
     if (d.first) { marcaEtapa('6-erro'); $('#' + d.first).focus(); return; }
     marcaEtapa('6-enviando');
     const btn = $('#send');
-    btn.disabled = true; btn.textContent = 'Enviando…';
+    btn.disabled = true; btn.textContent = T('Enviando…', 'Sending…');
 
     const finish = () => {
-      const first = d.nome.split(' ')[0];
-      $('#ok-title').textContent = `Aplicação recebida, ${first}.`;
+      primeiroNome = d.nome.split(' ')[0]; textos();
       trail.length = 0; trail.push('ok');
       show('ok');
     };
 
-    if ($('#site').value) { finish(); return; } // robô
+    if ($('#site').value || local) { finish(); return; } // robô (ou prévia local, que nunca grava)
 
     try {
       const comum = {
@@ -668,12 +836,18 @@ src="https://www.facebook.com/tr?id=1908489860526169&ev=PageView&noscript=1"
       finish();
     } catch (ex) {
       marcaEtapa('6-falha');
-      err.textContent = ex.message && !/fetch/i.test(ex.message) ? ex.message : 'Sem conexão. Confira a internet e tente de novo.';
+      const ERRO_EN = { 'Muitas aplicações agora. Tente de novo em alguns minutos.': 'Too many applications right now. Please try again in a few minutes.',
+        'Já existe uma aplicação aberta com este e-mail.': "There's already an open application with this email.",
+        'Este convite já foi usado.': 'This invite has already been used.', 'Este convite não está disponível.': "This invite isn't available.",
+        'Não foi possível enviar agora. Tente de novo em instantes.': "We couldn't send it right now. Please try again in a moment." };
+      const m = ex.message && !/fetch/i.test(ex.message) ? ex.message : T('Sem conexão. Confira a internet e tente de novo.', 'No connection. Check your internet and try again.');
+      err.textContent = TG_LANG.en() && ERRO_EN[m] ? ERRO_EN[m] : m;
       err.classList.add('on');
     } finally {
-      btn.disabled = false; btn.textContent = 'Enviar aplicação';
+      btn.disabled = false; btn.textContent = T('Enviar aplicação', 'Submit application');
     }
   });
+  TG_LANG.inicia(TG_DICT, textos);
 })();
 </script>
 </body>
