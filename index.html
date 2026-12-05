@@ -811,6 +811,7 @@ const TG_DICT = {
         p_funcao: null, p_funcao_outra: null, p_nicho: null, p_faturamento: answers.faturamento,
         p_mercados: answers.mercados, p_papel: answers.papel,
         p_faturamento_total: answers.total, p_opera_hoje: answers.opera_hoje, p_contribuicao_texto: answers.contribuicao_texto,
+        p_idioma: TG_LANG.en() ? 'en' : 'pt',
       };
       const res = convidadoPor
         ? await fetch(`${SUPABASE_URL}/rest/v1/rpc/aplicar_convidado`, {
