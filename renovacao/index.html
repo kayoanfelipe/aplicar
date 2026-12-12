@@ -280,16 +280,38 @@ const TG_DICT = {
 "Enviando…": "Sending…",
 "Sim": "Yes",
 "Não": "No",
+"Você continua operando com resposta direta hoje?": "Are you still running direct response today?",
+"Sim, com operação própria": "Yes, with my own business",
+"Sim, como sócio ou head de uma operação": "Yes, as a partner or head of a business",
+"Sim, prestando serviço para operações": "Yes, providing services to businesses",
+"Copy, tráfego, criativo": "Copy, media buying, creative",
+"Não, saí da resposta direta": "No, I've left direct response",
+"O que você está fazendo hoje?": "What are you doing today?",
+"Ex: vendi a operação em agosto e hoje tenho uma empresa de software": "E.g. I sold the business in August and now run a software company",
 "Por que você não quer continuar?": "Why don't you want to stay?",
 "Em quais mercados você atua hoje?": "Which markets are you in today?",
 "Pode marcar mais de um.": "Select all that apply.",
 "Info": "Info products",
 "Qual?": "Which one?",
 "Escreva pelo menos duas letras.": "Please enter at least two letters.",
-"Onde vocês anunciam?": "Where do you run ads?",
-"O que você opera hoje, qual é o seu papel e com qual funil?": "What are you running today, what's your role, and which funnel do you use?",
-"Ex.: duas marcas de suplemento com funil de quiz e VSL, sou o dono e cuido da oferta e da copy": "E.g. two supplement brands with quiz and VSL funnels, I'm the owner and I handle the offer and the copy",
+"Onde você anuncia hoje?": "Where do you run ads today?",
+"Com quais funis você roda hoje?": "Which funnels are you running today?",
+"Webinário": "Webinar",
+"Página de produto": "Product page",
+"O que você opera hoje?": "What are you running today?",
+"Produtos, ticket e de onde vem a maior parte das vendas.": "Products, price point, and where most of your sales come from.",
+"Ex: duas marcas de suplemento para emagrecimento, ticket de R$ 197, 70% das vendas pelo YouTube": "E.g. two weight-loss supplement brands, US$ 49 price point, 70% of sales from YouTube",
+"Quais operações você atende hoje e o que você faz nelas?": "Which businesses do you work with today, and what do you do for them?",
+"Quantas operações, em quais mercados e qual é a sua parte.": "How many businesses, which markets, and what your part is.",
+"Ex: três operações de nutra, cuido da copy das VSLs e dos advertoriais": "E.g. three nutra businesses, I write the copy for their VSLs and advertorials",
 "Qual é o faturamento mensal da operação hoje?": "What's the business's monthly revenue today?",
+"Qual é o faturamento mensal das operações que você atende?": "What's the monthly revenue of the businesses you work with?",
+"Quanto a operação investe em mídia por mês?": "How much does the business spend on media per month?",
+"Quanto essas operações investem em mídia por mês?": "How much do these businesses spend on media per month?",
+"Abaixo de R$ 50 mil": "Under US$ 50k",
+"R$ 50 mil a R$ 200 mil": "US$ 50k to 200k",
+"R$ 200 mil a R$ 1 milhão": "US$ 200k to 1M",
+"Acima de R$ 1 milhão": "Over US$ 1M",
 "Uma faixa aproximada já basta.": "A rough range is fine.",
 "6 dígitos+": "6 figures+",
 "A partir de R$ 100 mil": "From US$ 100k",
@@ -299,18 +321,22 @@ const TG_DICT = {
 "A partir de R$ 10 milhões": "From US$ 10M",
 "Abaixo de R$ 100 mil": "Under US$ 100k",
 "Qual é o maior gargalo da sua operação hoje?": "What's the biggest bottleneck in your business today?",
+"Qual é o maior gargalo das operações que você atende?": "What's the biggest bottleneck in the businesses you work with?",
 "Escolha um.": "Pick one.",
-"Tráfego": "Traffic",
+"Tráfego e criativos": "Traffic and creatives",
 "Oferta e copy": "Offer and copy",
 "Time": "Team",
-"Pagamentos": "Payments",
+"Contas e bloqueios": "Ad accounts and bans",
+"Pagamentos e gateway": "Payments and gateway",
 "Caixa": "Cash flow",
-"Escala": "Scaling",
 "Outro": "Other",
-"Explique esse gargalo e o que você já tentou para resolver.": "Explain that bottleneck and what you've already tried to fix it.",
-"O que o grupo já trouxe de resultado para você e o que faltou?": "What results has the group brought you, and what was missing?",
+"Como esse gargalo aparece nos seus números, e o que você já testou?": "How does that bottleneck show up in your numbers, and what have you already tested?",
+"Ex: o CPA no Meta subiu de R$ 90 para R$ 150 desde outubro, troquei o gestor e subi 20 criativos, melhorou por duas semanas e voltou": "E.g. our Meta CPA went from US$ 90 to US$ 150 since October, I changed media buyers and launched 20 new creatives, it improved for two weeks and then went back",
+"O que você conseguiu de concreto com o grupo neste ano?": "What did you get out of the group this year, in concrete terms?",
+"Ex: fechei uma parceria com um membro, troquei de gateway por indicação, apliquei um funil que vi numa call": "E.g. I closed a partnership with a member, switched gateways through a referral, applied a funnel I saw on a call",
+"O que faria o grupo valer mais para você no próximo ano?": "What would make the group more valuable to you next year?",
 "Com o que você pode ajudar os outros membros hoje?": "How can you help other members today?",
-"Ex.: estruturar oferta, escalar tráfego no Meta, montar operação lá fora": "E.g. building offers, scaling Meta ads, expanding into new countries",
+"Ex: estruturar oferta, escalar tráfego no Meta, montar operação lá fora": "E.g. building offers, scaling Meta ads, expanding into new countries",
 "Escreva pelo menos uma frase curta.": "Please write at least a short sentence.",
 "Não foi possível enviar. Confira a internet e tente de novo.": "We couldn't send it. Check your internet and try again.",
 "Respostas enviadas.": "Answers sent.",
@@ -335,28 +361,36 @@ const TG_DICT = {
 
   const SETA = '<svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const CHECK = '<span class="box"><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
-  // As perguntas. "se" diz quando a tela aparece; a primeira resposta ("continuar") decide o caminho.
+  // As perguntas. "se" diz quando a tela aparece: a primeira resposta ("continuar") e a da resposta direta decidem o caminho.
+  // ts, subs e phs: o texto para quem presta serviço para operações (resposta_direta = servico). outro: a chave do campo "Qual?".
   const sim = () => A.continuar !== 'nao', nao = () => A.continuar === 'nao';
+  const opera = () => sim() && A.resposta_direta !== 'saiu', saiu = () => sim() && A.resposta_direta === 'saiu';
   const Q = [
     { k: 'continuar', op: [['sim', 'Sim'], ['nao', 'Não']] },
     { k: 'motivo', t: 'Por que você não quer continuar?', texto: 2, se: nao },
-    { k: 'mercados', t: 'Em quais mercados você atua hoje?', sub: 'Pode marcar mais de um.', multi: true, se: sim, outro: true, op: [['nutra', 'Nutra'], ['info', 'Info'], ['saas', 'SaaS'], ['app', 'Apps'], ['dtc', 'DTC Brands'], ['outro', 'Outro']] },
-    { k: 'anuncios', t: 'Onde vocês anunciam?', sub: 'Pode marcar mais de um.', multi: true, se: sim, op: [['meta', 'Meta'], ['google', 'Google'], ['youtube', 'YouTube'], ['tiktok', 'TikTok'], ['native', 'Native']] },
-    { k: 'operacao', t: 'O que você opera hoje, qual é o seu papel e com qual funil?', texto: 10, ph: 'Ex.: duas marcas de suplemento com funil de quiz e VSL, sou o dono e cuido da oferta e da copy', se: sim },
-    { k: 'faturamento', t: 'Qual é o faturamento mensal da operação hoje?', sub: 'Uma faixa aproximada já basta.', se: sim, op: [['6', '6 dígitos+', 'A partir de R$ 100 mil'], ['7', '7 dígitos+', 'A partir de R$ 1 milhão'], ['8', '8 dígitos+', 'A partir de R$ 10 milhões'], ['inicio', 'Abaixo de R$ 100 mil']] },
-    { k: 'gargalo', t: 'Qual é o maior gargalo da sua operação hoje?', sub: 'Escolha um.', se: sim, op: [['trafego', 'Tráfego'], ['oferta', 'Oferta e copy'], ['time', 'Time'], ['pagamentos', 'Pagamentos'], ['caixa', 'Caixa'], ['escala', 'Escala'], ['outro', 'Outro']] },
-    { k: 'gargalo_texto', t: 'Explique esse gargalo e o que você já tentou para resolver.', texto: 10, se: sim },
-    { k: 'resultado', t: 'O que o grupo já trouxe de resultado para você e o que faltou?', texto: 10, se: sim },
-    { k: 'ajuda', t: 'Com o que você pode ajudar os outros membros hoje?', texto: 10, ph: 'Ex.: estruturar oferta, escalar tráfego no Meta, montar operação lá fora', se: sim },
+    { k: 'resposta_direta', t: 'Você continua operando com resposta direta hoje?', se: sim, op: [['propria', 'Sim, com operação própria'], ['socio', 'Sim, como sócio ou head de uma operação'], ['servico', 'Sim, prestando serviço para operações', 'Copy, tráfego, criativo'], ['saiu', 'Não, saí da resposta direta']] },
+    { k: 'hoje', t: 'O que você está fazendo hoje?', texto: 10, ph: 'Ex: vendi a operação em agosto e hoje tenho uma empresa de software', se: saiu },
+    { k: 'mercados', t: 'Em quais mercados você atua hoje?', sub: 'Pode marcar mais de um.', multi: true, se: opera, outro: 'mercado_outro', op: [['nutra', 'Nutra'], ['info', 'Info'], ['saas', 'SaaS'], ['app', 'Apps'], ['dtc', 'DTC Brands'], ['outro', 'Outro']] },
+    { k: 'anuncios', t: 'Onde você anuncia hoje?', sub: 'Pode marcar mais de um.', multi: true, se: opera, op: [['meta', 'Meta'], ['google', 'Google'], ['youtube', 'YouTube'], ['tiktok', 'TikTok'], ['native', 'Native']] },
+    { k: 'funis', t: 'Com quais funis você roda hoje?', sub: 'Pode marcar mais de um.', multi: true, se: opera, outro: 'funil_outro', op: [['vsl', 'VSL'], ['quiz', 'Quiz'], ['advertorial', 'Advertorial'], ['tsl', 'TSL'], ['webinario', 'Webinário'], ['lowticket', 'Low ticket'], ['pdp', 'Página de produto'], ['outro', 'Outro']] },
+    { k: 'operacao', t: 'O que você opera hoje?', sub: 'Produtos, ticket e de onde vem a maior parte das vendas.', texto: 10, ph: 'Ex: duas marcas de suplemento para emagrecimento, ticket de R$ 197, 70% das vendas pelo YouTube',
+      ts: 'Quais operações você atende hoje e o que você faz nelas?', subs: 'Quantas operações, em quais mercados e qual é a sua parte.', phs: 'Ex: três operações de nutra, cuido da copy das VSLs e dos advertoriais', se: opera },
+    { k: 'faturamento', t: 'Qual é o faturamento mensal da operação hoje?', ts: 'Qual é o faturamento mensal das operações que você atende?', sub: 'Uma faixa aproximada já basta.', se: opera, op: [['6', '6 dígitos+', 'A partir de R$ 100 mil'], ['7', '7 dígitos+', 'A partir de R$ 1 milhão'], ['8', '8 dígitos+', 'A partir de R$ 10 milhões'], ['inicio', 'Abaixo de R$ 100 mil']] },
+    { k: 'midia', t: 'Quanto a operação investe em mídia por mês?', ts: 'Quanto essas operações investem em mídia por mês?', sub: 'Uma faixa aproximada já basta.', se: opera, op: [['ate50', 'Abaixo de R$ 50 mil'], ['50a200', 'R$ 50 mil a R$ 200 mil'], ['200a1m', 'R$ 200 mil a R$ 1 milhão'], ['1m', 'Acima de R$ 1 milhão']] },
+    { k: 'gargalo', t: 'Qual é o maior gargalo da sua operação hoje?', ts: 'Qual é o maior gargalo das operações que você atende?', sub: 'Escolha um.', se: opera, op: [['trafego', 'Tráfego e criativos'], ['oferta', 'Oferta e copy'], ['contas', 'Contas e bloqueios'], ['pagamentos', 'Pagamentos e gateway'], ['time', 'Time'], ['caixa', 'Caixa'], ['outro', 'Outro']] },
+    { k: 'gargalo_texto', t: 'Como esse gargalo aparece nos seus números, e o que você já testou?', texto: 10, ph: 'Ex: o CPA no Meta subiu de R$ 90 para R$ 150 desde outubro, troquei o gestor e subi 20 criativos, melhorou por duas semanas e voltou', se: opera },
+    { k: 'resultado', t: 'O que você conseguiu de concreto com o grupo neste ano?', texto: 10, ph: 'Ex: fechei uma parceria com um membro, troquei de gateway por indicação, apliquei um funil que vi numa call', se: sim },
+    { k: 'valer_mais', t: 'O que faria o grupo valer mais para você no próximo ano?', texto: 10, se: opera },
+    { k: 'ajuda', t: 'Com o que você pode ajudar os outros membros hoje?', texto: 10, ph: 'Ex: estruturar oferta, escalar tráfego no Meta, montar operação lá fora', se: sim },
   ];
   const A = {};
   let nome = '', prazo = '', enviando = false;
 
   $('#telas').outerHTML = Q.map((q, i) => `<section class="step" data-step="q${i}">
     <h1 id="t-${q.k}">${q.t || ''}</h1>
-    ${q.k === 'continuar' ? '<p class="sub" id="sub-prazo" data-noi18n></p>' : q.sub ? `<p class="sub">${q.sub}</p>` : '<p class="sub"></p>'}
+    ${q.k === 'continuar' ? '<p class="sub" id="sub-prazo" data-noi18n></p>' : q.sub ? `<p class="sub" id="s-${q.k}">${q.sub}</p>` : '<p class="sub"></p>'}
     ${q.op ? `<div class="options">${q.op.map(([v, l, s]) => `<button type="button" class="opt${q.multi ? ' optm' : ''}" data-i="${i}" data-v="${v}" aria-pressed="false">${s ? `<span>${l}<small>${s}</small></span>` : `${l} `}${q.multi ? CHECK : SETA}</button>`).join('')}</div>` : ''}
-    ${q.outro ? `<div class="fields outro-campo" id="outro-${q.k}" hidden><div><div class="input"><input id="x-mercado_outro" maxlength="80" placeholder="Qual?" aria-label="Qual?" autocomplete="off"></div><div class="err" id="e-mercado_outro">Escreva pelo menos duas letras.</div></div></div>` : ''}
+    ${q.outro ? `<div class="fields outro-campo" id="outro-${q.k}" hidden><div><div class="input"><input id="x-${q.outro}" maxlength="80" placeholder="Qual?" aria-label="Qual?" autocomplete="off"></div><div class="err" id="e-${q.outro}">Escreva pelo menos duas letras.</div></div></div>` : ''}
     ${q.texto ? `<div class="fields"><div><div class="input"><textarea id="x-${q.k}" rows="4" maxlength="1000" aria-labelledby="t-${q.k}"${q.ph ? ` placeholder="${q.ph}"` : ''}></textarea></div><div class="err" id="e-${q.k}">Escreva pelo menos uma frase curta.</div></div></div>` : ''}
     ${q.op && !q.multi ? '' : `<div class="actions"><button type="button" class="btn" data-next="${i}"${q.multi ? ' disabled' : ''}>Continuar</button><div class="formerr" id="f-${q.k}">Não foi possível enviar. Confira a internet e tente de novo.</div></div>`}
     ${i ? '<button type="button" class="backlink" data-back>Voltar</button>' : ''}
@@ -373,8 +407,17 @@ const TG_DICT = {
     $('#t-continuar').setAttribute('data-noi18n', '');
     $('#t-continuar').textContent = T(`${nome}, você quer continuar no The Group?`, `${nome}, do you want to stay in The Group?`);
     if (prazo) { const d = new Date(prazo + 'T12:00:00'); $('#sub-prazo').textContent = T(`Responda até ${d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' })}.`, `Please answer by ${d.toLocaleDateString('en-US', { day: 'numeric', month: 'long' })}.`); }
+    // Quem presta serviço para operações vê as perguntas sobre as operações que atende.
+    const srv = A.resposta_direta === 'servico';
+    Q.forEach(q => {
+      if (!q.ts) return;
+      const tt = srv ? q.ts : q.t, h = $('#t-' + q.k);
+      if (h.dataset.pt !== tt) { h.textContent = tt; h.dataset.pt = tt; }
+      if (q.subs) { const st = srv ? q.subs : q.sub, p = $('#s-' + q.k); if (p.dataset.pt !== st) { p.textContent = st; p.dataset.pt = st; } }
+      if (q.phs) { const ph = srv ? q.phs : q.ph, x = $('#x-' + q.k); if (x.getAttribute('data-pt-placeholder') !== ph) { x.setAttribute('data-pt-placeholder', ph); x.setAttribute('placeholder', ph); } }
+    });
     const i = atual(); if (i < 0) return;
-    // O total depende da primeira resposta: 9 telas no "Sim", 2 no "Não".
+    // O total depende das respostas: 13 telas para quem opera com resposta direta, 5 para quem saiu, 2 no "Não".
     const v = visiveis(), n = v.indexOf(i) + 1;
     $('#count').textContent = T(`${n} de ${v.length}`, `${n} of ${v.length}`);
     $('#barfill').style.width = (n / v.length * 100) + '%';
@@ -403,12 +446,12 @@ const TG_DICT = {
     if (q.op) document.querySelectorAll(`.opt[data-i="${i}"]`).forEach(o => { const on = q.multi ? (A[q.k] || []).includes(o.dataset.v) : A[q.k] === o.dataset.v; o.classList.toggle('picked', on); o.setAttribute('aria-pressed', on); });
     if (q.multi) $(`[data-next="${i}"]`).disabled = !(A[q.k] || []).length;
     if (q.texto) $('#x-' + q.k).value = A[q.k] || '';
-    if (q.outro) { $('#outro-' + q.k).hidden = !(A[q.k] || []).includes('outro'); $('#x-mercado_outro').value = A.mercado_outro || ''; }
+    if (q.outro) { $('#outro-' + q.k).hidden = !(A[q.k] || []).includes('outro'); $('#x-' + q.outro).value = A[q.outro] || ''; }
   });
   function cresce(x) { x.style.height = 'auto'; x.style.height = x.scrollHeight + 'px'; }
 
   document.addEventListener('input', e => {
-    const x = e.target.closest('textarea, #x-mercado_outro'); if (!x) return;
+    const x = e.target.closest('textarea, .outro-campo input'); if (!x) return;
     const k = x.id.slice(2); A[k] = x.value; guarda(); if (x.tagName === 'TEXTAREA') cresce(x);
     x.closest('.input').classList.remove('bad'); $('#e-' + k).classList.remove('on');
   });
@@ -421,7 +464,7 @@ const TG_DICT = {
         const l = A[q.k] || [];
         A[q.k] = l.includes(v) ? l.filter(x => x !== v) : [...l, v];
         pinta(); guarda();
-        if (q.outro && v === 'outro' && A[q.k].includes('outro') && matchMedia('(hover: hover)').matches) $('#x-mercado_outro').focus();
+        if (q.outro && v === 'outro' && A[q.k].includes('outro') && matchMedia('(hover: hover)').matches) $('#x-' + q.outro).focus();
         return;
       }
       A[q.k] = v; pinta(); guarda();
@@ -438,10 +481,10 @@ const TG_DICT = {
         A[q.k] = x.value.trim();
       }
       if (q.outro && (A[q.k] || []).includes('outro')) {
-        const x = $('#x-mercado_outro'), curto = x.value.trim().replace(/\s+/g, ' ').length < 2;
-        x.closest('.input').classList.toggle('bad', curto); $('#e-mercado_outro').classList.toggle('on', curto);
+        const x = $('#x-' + q.outro), curto = x.value.trim().replace(/\s+/g, ' ').length < 2;
+        x.closest('.input').classList.toggle('bad', curto); $('#e-' + q.outro).classList.toggle('on', curto);
         if (curto) { x.focus(); return; }
-        A.mercado_outro = x.value.trim();
+        A[q.outro] = x.value.trim();
       }
       const p = proxima(i); if (p === undefined) enviar(i); else go('q' + p);
       return;
@@ -449,7 +492,7 @@ const TG_DICT = {
     if (e.target.closest('[data-back]') && trail.length > 1) { trail.pop(); show(trail[trail.length - 1], true); }
   });
 
-  $('#x-mercado_outro').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const b = e.target.closest('.step').querySelector('[data-next]'); if (b) b.click(); } });
+  document.querySelectorAll('.outro-campo input').forEach(el => el.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const b = e.target.closest('.step').querySelector('[data-next]'); if (b) b.click(); } }));
 
   const rpc = async (fn, corpo) => {
     const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY }, body: JSON.stringify(corpo) });
@@ -460,7 +503,7 @@ const TG_DICT = {
     const b = $(`[data-next="${i}"]`), err = $('#f-' + Q[i].k), x = $('#x-' + Q[i].k);
     err.classList.remove('on'); enviando = true; b.disabled = true; x.readOnly = true; textos(); TG_LANG.aplica();
     const respostas = Object.fromEntries(visiveis().map(j => [Q[j].k, A[Q[j].k]]));
-    if ((respostas.mercados || []).includes('outro')) respostas.mercado_outro = A.mercado_outro;
+    visiveis().forEach(j => { const q = Q[j]; if (q.outro && (A[q.k] || []).includes('outro')) respostas[q.outro] = A[q.outro]; });
     let s = '';
     try { s = demo ? (console.log('prévia:', JSON.stringify(respostas)), 'ok') : await rpc('responder_renovacao', { p_token: token, p_respostas: respostas, p_idioma: TG_LANG.lang }); } catch {}
     enviando = false; b.disabled = false; x.readOnly = false;
