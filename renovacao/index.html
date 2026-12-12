@@ -125,6 +125,8 @@
   .input .ddi[hidden] { display: none; }
   .err { color: var(--error); font-size: 12px; margin-top: 6px; min-height: 0; display: none; }
   .err.on { display: block; }
+  .outro-campo { margin-top: 14px; }
+  .outro-campo[hidden] { display: none; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
   .actions { margin-top: 32px; display: flex; flex-direction: column; gap: 14px; align-items: stretch; }
@@ -282,9 +284,11 @@ const TG_DICT = {
 "Em quais mercados você atua hoje?": "Which markets are you in today?",
 "Pode marcar mais de um.": "Select all that apply.",
 "Info": "Info products",
-"Nenhum desses": "None of these",
-"O que você opera hoje e qual é o seu papel na operação?": "What are you running today, and what's your role in the business?",
-"Ex.: duas marcas de suplemento, sou o dono e cuido da oferta e da copy": "E.g. two supplement brands, I'm the owner and I handle the offer and the copy",
+"Qual?": "Which one?",
+"Escreva pelo menos duas letras.": "Please enter at least two letters.",
+"Onde vocês anunciam?": "Where do you run ads?",
+"O que você opera hoje, qual é o seu papel e com qual funil?": "What are you running today, what's your role, and which funnel do you use?",
+"Ex.: duas marcas de suplemento com funil de quiz e VSL, sou o dono e cuido da oferta e da copy": "E.g. two supplement brands with quiz and VSL funnels, I'm the owner and I handle the offer and the copy",
 "Qual é o faturamento mensal da operação hoje?": "What's the business's monthly revenue today?",
 "Uma faixa aproximada já basta.": "A rough range is fine.",
 "6 dígitos+": "6 figures+",
@@ -336,8 +340,9 @@ const TG_DICT = {
   const Q = [
     { k: 'continuar', op: [['sim', 'Sim'], ['nao', 'Não']] },
     { k: 'motivo', t: 'Por que você não quer continuar?', texto: 2, se: nao },
-    { k: 'mercados', t: 'Em quais mercados você atua hoje?', sub: 'Pode marcar mais de um.', multi: true, se: sim, op: [['nutra', 'Nutra'], ['info', 'Info'], ['saas', 'SaaS'], ['app', 'Apps'], ['dtc', 'DTC Brands'], ['nenhum', 'Nenhum desses']] },
-    { k: 'operacao', t: 'O que você opera hoje e qual é o seu papel na operação?', texto: 10, ph: 'Ex.: duas marcas de suplemento, sou o dono e cuido da oferta e da copy', se: sim },
+    { k: 'mercados', t: 'Em quais mercados você atua hoje?', sub: 'Pode marcar mais de um.', multi: true, se: sim, outro: true, op: [['nutra', 'Nutra'], ['info', 'Info'], ['saas', 'SaaS'], ['app', 'Apps'], ['dtc', 'DTC Brands'], ['outro', 'Outro']] },
+    { k: 'anuncios', t: 'Onde vocês anunciam?', sub: 'Pode marcar mais de um.', multi: true, se: sim, op: [['meta', 'Meta'], ['google', 'Google'], ['youtube', 'YouTube'], ['tiktok', 'TikTok'], ['native', 'Native']] },
+    { k: 'operacao', t: 'O que você opera hoje, qual é o seu papel e com qual funil?', texto: 10, ph: 'Ex.: duas marcas de suplemento com funil de quiz e VSL, sou o dono e cuido da oferta e da copy', se: sim },
     { k: 'faturamento', t: 'Qual é o faturamento mensal da operação hoje?', sub: 'Uma faixa aproximada já basta.', se: sim, op: [['6', '6 dígitos+', 'A partir de R$ 100 mil'], ['7', '7 dígitos+', 'A partir de R$ 1 milhão'], ['8', '8 dígitos+', 'A partir de R$ 10 milhões'], ['inicio', 'Abaixo de R$ 100 mil']] },
     { k: 'gargalo', t: 'Qual é o maior gargalo da sua operação hoje?', sub: 'Escolha um.', se: sim, op: [['trafego', 'Tráfego'], ['oferta', 'Oferta e copy'], ['time', 'Time'], ['pagamentos', 'Pagamentos'], ['caixa', 'Caixa'], ['escala', 'Escala'], ['outro', 'Outro']] },
     { k: 'gargalo_texto', t: 'Explique esse gargalo e o que você já tentou para resolver.', texto: 10, se: sim },
@@ -351,6 +356,7 @@ const TG_DICT = {
     <h1 id="t-${q.k}">${q.t || ''}</h1>
     ${q.k === 'continuar' ? '<p class="sub" id="sub-prazo" data-noi18n></p>' : q.sub ? `<p class="sub">${q.sub}</p>` : '<p class="sub"></p>'}
     ${q.op ? `<div class="options">${q.op.map(([v, l, s]) => `<button type="button" class="opt${q.multi ? ' optm' : ''}" data-i="${i}" data-v="${v}" aria-pressed="false">${s ? `<span>${l}<small>${s}</small></span>` : `${l} `}${q.multi ? CHECK : SETA}</button>`).join('')}</div>` : ''}
+    ${q.outro ? `<div class="fields outro-campo" id="outro-${q.k}" hidden><div><div class="input"><input id="x-mercado_outro" maxlength="80" placeholder="Qual?" aria-label="Qual?" autocomplete="off"></div><div class="err" id="e-mercado_outro">Escreva pelo menos duas letras.</div></div></div>` : ''}
     ${q.texto ? `<div class="fields"><div><div class="input"><textarea id="x-${q.k}" rows="4" maxlength="1000" aria-labelledby="t-${q.k}"${q.ph ? ` placeholder="${q.ph}"` : ''}></textarea></div><div class="err" id="e-${q.k}">Escreva pelo menos uma frase curta.</div></div></div>` : ''}
     ${q.op && !q.multi ? '' : `<div class="actions"><button type="button" class="btn" data-next="${i}"${q.multi ? ' disabled' : ''}>Continuar</button><div class="formerr" id="f-${q.k}">Não foi possível enviar. Confira a internet e tente de novo.</div></div>`}
     ${i ? '<button type="button" class="backlink" data-back>Voltar</button>' : ''}
@@ -368,7 +374,7 @@ const TG_DICT = {
     $('#t-continuar').textContent = T(`${nome}, você quer continuar no The Group?`, `${nome}, do you want to stay in The Group?`);
     if (prazo) { const d = new Date(prazo + 'T12:00:00'); $('#sub-prazo').textContent = T(`Responda até ${d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' })}.`, `Please answer by ${d.toLocaleDateString('en-US', { day: 'numeric', month: 'long' })}.`); }
     const i = atual(); if (i < 0) return;
-    // O total depende da primeira resposta: 8 telas no "Sim", 2 no "Não".
+    // O total depende da primeira resposta: 9 telas no "Sim", 2 no "Não".
     const v = visiveis(), n = v.indexOf(i) + 1;
     $('#count').textContent = T(`${n} de ${v.length}`, `${n} of ${v.length}`);
     $('#barfill').style.width = (n / v.length * 100) + '%';
@@ -397,12 +403,13 @@ const TG_DICT = {
     if (q.op) document.querySelectorAll(`.opt[data-i="${i}"]`).forEach(o => { const on = q.multi ? (A[q.k] || []).includes(o.dataset.v) : A[q.k] === o.dataset.v; o.classList.toggle('picked', on); o.setAttribute('aria-pressed', on); });
     if (q.multi) $(`[data-next="${i}"]`).disabled = !(A[q.k] || []).length;
     if (q.texto) $('#x-' + q.k).value = A[q.k] || '';
+    if (q.outro) { $('#outro-' + q.k).hidden = !(A[q.k] || []).includes('outro'); $('#x-mercado_outro').value = A.mercado_outro || ''; }
   });
   function cresce(x) { x.style.height = 'auto'; x.style.height = x.scrollHeight + 'px'; }
 
   document.addEventListener('input', e => {
-    const x = e.target.closest('textarea'); if (!x) return;
-    const k = x.id.slice(2); A[k] = x.value; guarda(); cresce(x);
+    const x = e.target.closest('textarea, #x-mercado_outro'); if (!x) return;
+    const k = x.id.slice(2); A[k] = x.value; guarda(); if (x.tagName === 'TEXTAREA') cresce(x);
     x.closest('.input').classList.remove('bad'); $('#e-' + k).classList.remove('on');
   });
   document.addEventListener('click', e => {
@@ -411,10 +418,11 @@ const TG_DICT = {
     if (o) {
       const i = +o.dataset.i, q = Q[i], v = o.dataset.v;
       if (q.multi) {
-        // "Nenhum desses" não se mistura com os mercados.
         const l = A[q.k] || [];
-        A[q.k] = l.includes(v) ? l.filter(x => x !== v) : v === 'nenhum' ? ['nenhum'] : [...l.filter(x => x !== 'nenhum'), v];
-        pinta(); guarda(); return;
+        A[q.k] = l.includes(v) ? l.filter(x => x !== v) : [...l, v];
+        pinta(); guarda();
+        if (q.outro && v === 'outro' && A[q.k].includes('outro') && matchMedia('(hover: hover)').matches) $('#x-mercado_outro').focus();
+        return;
       }
       A[q.k] = v; pinta(); guarda();
       setTimeout(() => { if (atual() === i) go('q' + proxima(i)); }, 220);
@@ -429,11 +437,19 @@ const TG_DICT = {
         if (curto) { x.focus(); return; }
         A[q.k] = x.value.trim();
       }
+      if (q.outro && (A[q.k] || []).includes('outro')) {
+        const x = $('#x-mercado_outro'), curto = x.value.trim().replace(/\s+/g, ' ').length < 2;
+        x.closest('.input').classList.toggle('bad', curto); $('#e-mercado_outro').classList.toggle('on', curto);
+        if (curto) { x.focus(); return; }
+        A.mercado_outro = x.value.trim();
+      }
       const p = proxima(i); if (p === undefined) enviar(i); else go('q' + p);
       return;
     }
     if (e.target.closest('[data-back]') && trail.length > 1) { trail.pop(); show(trail[trail.length - 1], true); }
   });
+
+  $('#x-mercado_outro').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const b = e.target.closest('.step').querySelector('[data-next]'); if (b) b.click(); } });
 
   const rpc = async (fn, corpo) => {
     const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY }, body: JSON.stringify(corpo) });
@@ -444,6 +460,7 @@ const TG_DICT = {
     const b = $(`[data-next="${i}"]`), err = $('#f-' + Q[i].k), x = $('#x-' + Q[i].k);
     err.classList.remove('on'); enviando = true; b.disabled = true; x.readOnly = true; textos(); TG_LANG.aplica();
     const respostas = Object.fromEntries(visiveis().map(j => [Q[j].k, A[Q[j].k]]));
+    if ((respostas.mercados || []).includes('outro')) respostas.mercado_outro = A.mercado_outro;
     let s = '';
     try { s = demo ? (console.log('prévia:', JSON.stringify(respostas)), 'ok') : await rpc('responder_renovacao', { p_token: token, p_respostas: respostas, p_idioma: TG_LANG.lang }); } catch {}
     enviando = false; b.disabled = false; x.readOnly = false;
@@ -459,6 +476,7 @@ const TG_DICT = {
   if (info.situacao === 'ok') {
     nome = info.nome; prazo = info.prazo;
     if (token) try { Object.assign(A, JSON.parse(localStorage.getItem(RASC) || '{}')); } catch {}
+    if (Array.isArray(A.mercados)) A.mercados = A.mercados.filter(x => x !== 'nenhum');
     pinta(); go('q0');
   } else { if (info.situacao !== 'semrede') limpa(); fim($(`.step[data-step="${info.situacao}"]`) ? info.situacao : 'invalida'); }
   $('main').style.visibility = '';
