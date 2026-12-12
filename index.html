@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aplicar · The Group</title>
-<meta name="description" content="Aplique para o The Group, o grupo restrito às mentes por trás das operações mais lucrativas do mercado.">
+<meta name="description" content="Aplique para o The Group, o grupo restrito às mentes por trás das operações que escalam com resposta direta.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f5f5f5">
 <meta property="og:title" content="Aplicar · The Group">
@@ -125,6 +125,8 @@
   .input .ddi[hidden] { display: none; }
   .err { color: var(--error); font-size: 12px; margin-top: 6px; min-height: 0; display: none; }
   .err.on { display: block; }
+  .outro-campo { margin-top: 14px; }
+  .outro-campo[hidden] { display: none; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
   .actions { margin-top: 32px; display: flex; flex-direction: column; gap: 14px; align-items: stretch; }
@@ -213,13 +215,34 @@ src="https://www.facebook.com/tr?id=1908489860526169&ev=PageView&noscript=1"
       <button class="opt optm" data-m="mercados" data-v="saas" aria-pressed="false">SaaS <span class="box"><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
       <button class="opt optm" data-m="mercados" data-v="app" aria-pressed="false">Aplicativos <span class="box"><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
       <button class="opt optm" data-m="mercados" data-v="dtc" aria-pressed="false">DTC Brands <span class="box"><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
-      <button class="opt optm" data-m="mercados" data-v="nenhum" aria-pressed="false">Nenhum desses <span class="box"><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
+      <button class="opt optm" data-m="mercados" data-v="outro" aria-pressed="false">Outro <span class="box"><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
+    </div>
+    <div class="fields outro-campo" id="outro-campo" hidden>
+      <div>
+        <div class="input"><input id="mercado_outro" placeholder="Qual?" maxlength="80" autocomplete="off" aria-label="Qual?"></div>
+        <div class="err" id="e-mercado_outro">Escreva pelo menos duas letras.</div>
+      </div>
     </div>
     <div class="actions"><button class="btn" id="mercados-ok" disabled>Continuar</button></div>
   </section>
 
   <!-- 2 -->
-  <section class="step" data-step="2" data-n="2">
+  <section class="step" data-step="anuncios" data-n="2">
+    <h1>Onde vocês anunciam?</h1>
+    <p class="sub">Pode marcar mais de um.</p>
+    <div class="options">
+      <button class="opt optm" data-m="anuncios" data-v="meta" aria-pressed="false">Meta <span class="box"><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
+      <button class="opt optm" data-m="anuncios" data-v="google" aria-pressed="false">Google <span class="box"><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
+      <button class="opt optm" data-m="anuncios" data-v="youtube" aria-pressed="false">YouTube <span class="box"><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
+      <button class="opt optm" data-m="anuncios" data-v="tiktok" aria-pressed="false">TikTok <span class="box"><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
+      <button class="opt optm" data-m="anuncios" data-v="native" aria-pressed="false">Native <span class="box"><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
+    </div>
+    <div class="actions"><button class="btn" id="anuncios-ok" disabled>Continuar</button></div>
+    <button class="backlink" data-back>Voltar</button>
+  </section>
+
+  <!-- 2 -->
+  <section class="step" data-step="2" data-n="3">
     <h1>Qual é o seu papel na operação?</h1>
     <p class="sub">Em poucas palavras.</p>
     <form class="fields textstep" data-field="papel" novalidate>
@@ -233,7 +256,7 @@ src="https://www.facebook.com/tr?id=1908489860526169&ev=PageView&noscript=1"
   </section>
 
   <!-- 4 -->
-  <section class="step" data-step="4" data-n="3">
+  <section class="step" data-step="4" data-n="4">
     <h1>Quanto a sua operação fatura por mês?</h1>
     <p class="sub">Uma faixa aproximada já basta.</p>
     <div class="options">
@@ -246,7 +269,7 @@ src="https://www.facebook.com/tr?id=1908489860526169&ev=PageView&noscript=1"
   </section>
 
   <!-- 4 -->
-  <section class="step" data-step="total" data-n="4">
+  <section class="step" data-step="total" data-n="5">
     <h1>Quanto a sua operação já faturou no total?</h1>
     <p class="sub">Somando tudo, desde o começo.</p>
     <div class="options">
@@ -259,12 +282,12 @@ src="https://www.facebook.com/tr?id=1908489860526169&ev=PageView&noscript=1"
   </section>
 
   <!-- 5 -->
-  <section class="step" data-step="opera" data-n="5">
-    <h1>O que você opera hoje?</h1>
+  <section class="step" data-step="opera" data-n="6">
+    <h1>O que você opera hoje e com qual funil?</h1>
     <p class="sub">Em poucas palavras.</p>
     <form class="fields textstep" data-field="opera_hoje" novalidate>
       <div>
-        <div class="input"><textarea id="opera_hoje" rows="2" maxlength="160" placeholder="Ex.: 8 experts rodando quiz, VSL e lançamento pago, ou 3 marcas de suplementos"></textarea></div>
+        <div class="input"><textarea id="opera_hoje" rows="2" maxlength="160" placeholder="Ex.: 8 experts com funil de quiz e VSL, ou 3 marcas de suplementos com advertorial"></textarea></div>
         <div class="err" id="e-opera_hoje">Escreva pelo menos duas letras.</div>
       </div>
       <div class="actions" style="margin-top:8px"><button class="btn" type="submit">Continuar</button></div>
@@ -273,7 +296,7 @@ src="https://www.facebook.com/tr?id=1908489860526169&ev=PageView&noscript=1"
   </section>
 
   <!-- 7 -->
-  <section class="step" data-step="5" data-n="7">
+  <section class="step" data-step="5" data-n="8">
     <h1>Como você chegou até o The Group?</h1>
     <p class="sub">Indicação de um membro ajuda, mas não é obrigatória.</p>
     <div class="options">
@@ -285,7 +308,7 @@ src="https://www.facebook.com/tr?id=1908489860526169&ev=PageView&noscript=1"
     <button class="backlink" data-back>Voltar</button>
   </section>
 
-  <section class="step" data-step="5b" data-n="7">
+  <section class="step" data-step="5b" data-n="8">
     <h1>Quem indicou você?</h1>
     <p class="sub">O nome do membro, como você conhece.</p>
     <form class="fields textstep" data-field="indicado_por" novalidate>
@@ -299,7 +322,7 @@ src="https://www.facebook.com/tr?id=1908489860526169&ev=PageView&noscript=1"
   </section>
 
   <!-- 6 -->
-  <section class="step" data-step="contrib" data-n="6">
+  <section class="step" data-step="contrib" data-n="7">
     <h1>O que você pode agregar ao grupo com o que sabe hoje?</h1>
     <p class="sub">Conte em poucas palavras no que você pode ajudar os membros.</p>
     <form class="fields textstep" data-field="contribuicao_texto" novalidate>
@@ -314,7 +337,7 @@ src="https://www.facebook.com/tr?id=1908489860526169&ev=PageView&noscript=1"
   </section>
 
   <!-- 6 -->
-  <section class="step" data-step="6" data-n="8">
+  <section class="step" data-step="6" data-n="9">
     <h1>Como falamos com você?</h1>
     <p class="sub">A última etapa é uma conversa com o Kayoan. Seus dados ficam só com ele.</p>
     <form id="form" class="fields" novalidate autocomplete="on">
@@ -391,14 +414,6 @@ src="https://www.facebook.com/tr?id=1908489860526169&ev=PageView&noscript=1"
     <div class="actions" style="margin-top:4px"><a class="btn ghost" href="https://ogrupo.com.br">Voltar ao site</a></div>
   </section>
 
-  <section class="step end" data-step="no-merc">
-    <h1>Obrigado pelo interesse.</h1>
-    <p class="sub">Hoje o grupo reúne quem escala infoprodutos, nutracêuticos, SaaS, aplicativos e DTC Brands. Se a sua operação entrar em um desses mercados, aplique de novo.</p>
-    <div class="actions" style="margin-top:4px">
-      <a class="btn ghost" href="https://ogrupo.com.br">Voltar ao site</a>
-    </div>
-    <button class="backlink" data-back>Voltar</button>
-  </section>
 
   <section class="step end" data-step="no-rev">
     <h1>Obrigado pela sinceridade.</h1>
@@ -481,7 +496,9 @@ const TG_DICT = {
 "Pode marcar mais de um.": "Select all that apply.",
 "Infoproduto": "Info products",
 "Aplicativos": "Apps",
-"Nenhum desses": "None of these",
+"Outro": "Other",
+"Qual?": "Which one?",
+"Onde vocês anunciam?": "Where do you run ads?",
 "Qual é o seu papel na operação?": "What's your role in the business?",
 "Ex.: dono, sócio, CEO": "E.g. owner, partner, CEO",
 "Quanto a sua operação fatura por mês?": "What's your business's monthly revenue?",
@@ -503,8 +520,8 @@ const TG_DICT = {
 "R$ 100 milhões ou mais": "US$ 100M or more",
 "Mais de 10 dígitos": "Over 10 figures",
 "R$ 1 bilhão ou mais": "US$ 1B or more",
-"O que você opera hoje?": "What are you running today?",
-"Ex.: 8 experts rodando quiz, VSL e lançamento pago, ou 3 marcas de suplementos": "E.g. 8 experts running quizzes, VSLs and paid launches, or 3 supplement brands",
+"O que você opera hoje e com qual funil?": "What are you running today, and with which funnel?",
+"Ex.: 8 experts com funil de quiz e VSL, ou 3 marcas de suplementos com advertorial": "E.g. 8 experts running quiz and VSL funnels, or 3 supplement brands running advertorials",
 "O que você pode agregar ao grupo com o que sabe hoje?": "What can you bring to the group with what you know today?",
 "Conte em poucas palavras no que você pode ajudar os membros.": "Tell us briefly how you can help other members.",
 "Ex.: estruturar oferta, escalar tráfego no Meta, montar operação lá fora": "E.g. building offers, scaling Meta ads, expanding into new countries",
@@ -546,8 +563,6 @@ const TG_DICT = {
 "A aplicação deste convite já foi enviada. Se precisar de ajuda, fale com quem convidou você.": "The application for this invite has already been submitted. If you need help, reach out to the person who invited you.",
 "Este convite não está disponível.": "This invite isn't available.",
 "Confira o link com quem convidou você.": "Please double-check the link with the person who invited you.",
-"Obrigado pelo interesse.": "Thanks for your interest.",
-"Hoje o grupo reúne quem escala infoprodutos, nutracêuticos, SaaS, aplicativos e DTC Brands. Se a sua operação entrar em um desses mercados, aplique de novo.": "Right now, the group brings together people scaling info products, nutra, SaaS, apps and DTC brands. If your business moves into one of these markets, apply again.",
 "Obrigado pela sinceridade.": "Thanks for being upfront.",
 "Hoje o grupo é formado por operações que já faturam a partir de 6 dígitos por mês. Quando chegar lá, aplique de novo. Vamos gostar de conhecer você.": "Right now, the group is made up of businesses already making 6 figures or more a month. When you get there, apply again. We'd love to meet you."
 };
@@ -555,7 +570,7 @@ const TG_DICT = {
   const SUPABASE_URL = 'https://kqucpivagntlmukfghhg.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_yFxha4btvFg2bftRPaPhTA_kZgUNhAV';
   // Convidado não vê "Como chegou": tem uma tela a menos.
-  const totalEtapas = () => convidadoPor ? 7 : 8;
+  const totalEtapas = () => convidadoPor ? 8 : 9;
   const params = new URLSearchParams(location.search);
   const origem = params.get('origem') === 'app' ? 'app' : 'site';
   // Convite de membro: aplicar.ogrupo.com.br/?convite=TOKEN
@@ -572,7 +587,7 @@ const TG_DICT = {
     const el = $(`.step[data-step="${id}"]`);
     if (back) el.classList.add('back');
     el.classList.add('on');
-    const n = el.dataset.n && convidadoPor && id === '6' ? '7' : el.dataset.n;
+    const n = el.dataset.n && convidadoPor && id === '6' ? '8' : el.dataset.n;
     const p = $('#progress');
     if (n) {
       p.classList.remove('hide');
@@ -590,7 +605,7 @@ const TG_DICT = {
   // nesta conta, mas mostra cada nome de evento com a sua contagem). Nunca manda respostas.
   // Uma vez por etapa por visita. "ok" já vira Lead.
   const NOME_ETAPA = {
-    '1': 'Quiz1_Abriu', 'no-merc': 'Quiz1_RecusadoMercado',
+    '1': 'Quiz1_Abriu', 'anuncios': 'Quiz1b_Anuncios',
     '2': 'Quiz2_Papel',
     '4': 'Quiz4_Faturamento', 'no-rev': 'Quiz4_RecusadoIniciante',
     'total': 'Quiz4b_FaturamentoTotal', 'opera': 'Quiz4c_OperaHoje', 'contrib': 'Quiz4d_Agrega',
@@ -642,7 +657,7 @@ const TG_DICT = {
     $('#ok-title').textContent = primeiroNome ? T(`Aplicação recebida, ${primeiroNome}.`, `Application received, ${primeiroNome}.`) : T('Aplicação recebida.', 'Application received.');
     $('#ok-sub').textContent = convidadoPor ? T('Se for aprovada, o Kayoan fala com você pelo WhatsApp.', "If it's approved, Kayoan will reach out on WhatsApp.")
       : T('O Kayoan analisa cada aplicação pessoalmente. Se o seu perfil se conectar com o grupo, ele fala com você pelo WhatsApp em até 7 dias.', "Kayoan personally reviews every application. If your profile connects with the group, he'll reach out on WhatsApp within 7 days.");
-    const atual = $('.step.on'), n = atual && atual.dataset.n && convidadoPor && atual.dataset.step === '6' ? '7' : atual && atual.dataset.n;
+    const atual = $('.step.on'), n = atual && atual.dataset.n && convidadoPor && atual.dataset.step === '6' ? '8' : atual && atual.dataset.n;
     if (n) $('#count').textContent = T(`${n} de ${totalEtapas()}`, `${n} of ${totalEtapas()}`);
     const btn = $('#send'); btn.textContent = btn.disabled ? T('Enviando…', 'Sending…') : T('Enviar aplicação', 'Submit application');
     const ta = $('#contribuicao_texto'); $('#conta-contribuicao_texto').textContent = T(`${ta.value.length} de ${ta.maxLength}`, `${ta.value.length} of ${ta.maxLength}`);
@@ -654,9 +669,9 @@ const TG_DICT = {
   }
   inicio();
 
-  // Várias respostas: mercados (tela 1).
-  // "Nenhum desses" não se mistura com os mercados.
-  answers.mercados = [];
+  // Várias respostas: mercados (tela 1) e onde anunciam (tela 2).
+  // "Outro" abre o campo "Qual?" e o quiz segue.
+  answers.mercados = []; answers.anuncios = [];
   const pintaMulti = campo => document.querySelectorAll(`.optm[data-m="${campo}"]`).forEach(x => {
     const on = answers[campo].includes(x.dataset.v); x.classList.toggle('picked', on); x.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
@@ -664,15 +679,31 @@ const TG_DICT = {
     ev.stopPropagation();
     const campo = o.dataset.m, v = o.dataset.v, l = answers[campo];
     let novo = l.includes(v) ? l.filter(x => x !== v) : [...l, v];
-    if (campo === 'mercados' && !l.includes(v)) novo = v === 'nenhum' ? ['nenhum'] : novo.filter(x => x !== 'nenhum');
     answers[campo] = novo;
     pintaMulti(campo);
     $(`#${campo}-ok`).disabled = !novo.length;
+    if (campo === 'mercados') {
+      const outro = novo.includes('outro'), inp = $('#mercado_outro');
+      $('#outro-campo').hidden = !outro;
+      if (!outro) { inp.closest('.input').classList.remove('bad'); $('#e-mercado_outro').classList.remove('on'); }
+      else if (v === 'outro' && matchMedia('(hover: hover)').matches) inp.focus();
+    }
   }));
   $('#mercados-ok').addEventListener('click', () => {
     if (!answers.mercados.length) return;
-    go(answers.mercados.includes('nenhum') ? 'no-merc' : '2');
+    answers.mercado_outro = null;
+    if (answers.mercados.includes('outro')) {
+      const inp = $('#mercado_outro'), v = inp.value.trim().replace(/\s+/g, ' '), bad = v.length < 2;
+      inp.closest('.input').classList.toggle('bad', bad);
+      $('#e-mercado_outro').classList.toggle('on', bad);
+      if (bad) { inp.focus(); return; }
+      answers.mercado_outro = v;
+    }
+    go('anuncios');
   });
+  $('#mercado_outro').addEventListener('input', () => { $('#mercado_outro').closest('.input').classList.remove('bad'); $('#e-mercado_outro').classList.remove('on'); });
+  $('#mercado_outro').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#mercados-ok').click(); } });
+  $('#anuncios-ok').addEventListener('click', () => { if (answers.anuncios.length) go('2'); });
 
   document.addEventListener('click', e => {
     const opt = e.target.closest('.opt');
@@ -812,6 +843,7 @@ const TG_DICT = {
         p_mercados: answers.mercados, p_papel: answers.papel,
         p_faturamento_total: answers.total, p_opera_hoje: answers.opera_hoje, p_contribuicao_texto: answers.contribuicao_texto,
         p_idioma: TG_LANG.en() ? 'en' : 'pt',
+        p_mercado_outro: answers.mercado_outro || null, p_anuncios: answers.anuncios,
       };
       const res = convidadoPor
         ? await fetch(`${SUPABASE_URL}/rest/v1/rpc/aplicar_convidado`, {
