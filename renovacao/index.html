@@ -130,6 +130,7 @@
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
   .actions { margin-top: 32px; display: flex; flex-direction: column; gap: 14px; align-items: stretch; }
+  .actions[hidden] { display: none; }
   .btn {
     appearance: none; border: 0; cursor: pointer; text-decoration: none; text-align: center;
     font: inherit; font-size: 18px; font-weight: 500; color: var(--on-dark); background: var(--dark);
@@ -330,6 +331,9 @@ const TG_DICT = {
 "Pagamentos e gateway": "Payments and gateway",
 "Caixa": "Cash flow",
 "Outro": "Other",
+"Em que país você mora?": "Which country do you live in?",
+"Brasil": "Brazil",
+"Estados Unidos": "United States",
 "Como esse gargalo aparece nos seus números, e o que você já testou?": "How does that bottleneck show up in your numbers, and what have you already tested?",
 "Ex: o CPA no Meta subiu de R$ 90 para R$ 150 desde outubro, troquei o gestor e subi 20 criativos, melhorou por duas semanas e voltou": "E.g. our Meta CPA went from US$ 90 to US$ 150 since October, I changed media buyers and launched 20 new creatives, it improved for two weeks and then went back",
 "O que você conseguiu de concreto com o grupo neste ano?": "What did you get out of the group this year, in concrete terms?",
@@ -367,6 +371,7 @@ const TG_DICT = {
   const opera = () => sim() && A.resposta_direta !== 'saiu', saiu = () => sim() && A.resposta_direta === 'saiu';
   const Q = [
     { k: 'continuar', op: [['sim', 'Sim'], ['nao', 'Não']] },
+    { k: 'pais', t: 'Em que país você mora?', se: sim, outro: 'pais_outro', op: [['br', 'Brasil'], ['us', 'Estados Unidos'], ['outro', 'Outro']] },
     { k: 'motivo', t: 'Por que você não quer continuar?', texto: 2, se: nao },
     { k: 'resposta_direta', t: 'Você continua operando com resposta direta hoje?', se: sim, op: [['propria', 'Sim, com operação própria'], ['socio', 'Sim, como sócio ou head de uma operação'], ['servico', 'Sim, prestando serviço para operações', 'Copy, tráfego, criativo'], ['saiu', 'Não, saí da resposta direta']] },
     { k: 'hoje', t: 'O que você está fazendo hoje?', texto: 10, ph: 'Ex: vendi a operação em agosto e hoje tenho uma empresa de software', se: saiu },
@@ -392,7 +397,7 @@ const TG_DICT = {
     ${q.op ? `<div class="options">${q.op.map(([v, l, s]) => `<button type="button" class="opt${q.multi ? ' optm' : ''}" data-i="${i}" data-v="${v}" aria-pressed="false">${s ? `<span>${l}<small>${s}</small></span>` : `${l} `}${q.multi ? CHECK : SETA}</button>`).join('')}</div>` : ''}
     ${q.outro ? `<div class="fields outro-campo" id="outro-${q.k}" hidden><div><div class="input"><input id="x-${q.outro}" maxlength="80" placeholder="Qual?" aria-label="Qual?" autocomplete="off"></div><div class="err" id="e-${q.outro}">Escreva pelo menos duas letras.</div></div></div>` : ''}
     ${q.texto ? `<div class="fields"><div><div class="input"><textarea id="x-${q.k}" rows="4" maxlength="1000" aria-labelledby="t-${q.k}"${q.ph ? ` placeholder="${q.ph}"` : ''}></textarea></div><div class="err" id="e-${q.k}">Escreva pelo menos uma frase curta.</div></div></div>` : ''}
-    ${q.op && !q.multi ? '' : `<div class="actions"><button type="button" class="btn" data-next="${i}"${q.multi ? ' disabled' : ''}>Continuar</button><div class="formerr" id="f-${q.k}">Não foi possível enviar. Confira a internet e tente de novo.</div></div>`}
+    ${q.op && !q.multi && !q.outro ? '' : `<div class="actions"${q.outro && !q.multi ? ` id="acoes-${q.k}" hidden` : ''}><button type="button" class="btn" data-next="${i}"${q.multi ? ' disabled' : ''}>Continuar</button><div class="formerr" id="f-${q.k}">Não foi possível enviar. Confira a internet e tente de novo.</div></div>`}
     ${i ? '<button type="button" class="backlink" data-back>Voltar</button>' : ''}
   </section>`).join('');
   document.querySelectorAll('.step p.sub:empty:not([id])').forEach(p => { p.style.margin = '0 0 24px'; });
@@ -417,7 +422,7 @@ const TG_DICT = {
       if (q.phs) { const ph = srv ? q.phs : q.ph, x = $('#x-' + q.k); if (x.getAttribute('data-pt-placeholder') !== ph) { x.setAttribute('data-pt-placeholder', ph); x.setAttribute('placeholder', ph); } }
     });
     const i = atual(); if (i < 0) return;
-    // O total depende das respostas: 13 telas para quem opera com resposta direta, 5 para quem saiu, 2 no "Não".
+    // O total depende das respostas: 14 telas para quem opera com resposta direta, 6 para quem saiu, 2 no "Não".
     const v = visiveis(), n = v.indexOf(i) + 1;
     $('#count').textContent = T(`${n} de ${v.length}`, `${n} of ${v.length}`);
     $('#barfill').style.width = (n / v.length * 100) + '%';
@@ -446,7 +451,7 @@ const TG_DICT = {
     if (q.op) document.querySelectorAll(`.opt[data-i="${i}"]`).forEach(o => { const on = q.multi ? (A[q.k] || []).includes(o.dataset.v) : A[q.k] === o.dataset.v; o.classList.toggle('picked', on); o.setAttribute('aria-pressed', on); });
     if (q.multi) $(`[data-next="${i}"]`).disabled = !(A[q.k] || []).length;
     if (q.texto) $('#x-' + q.k).value = A[q.k] || '';
-    if (q.outro) { $('#outro-' + q.k).hidden = !(A[q.k] || []).includes('outro'); $('#x-' + q.outro).value = A[q.outro] || ''; }
+    if (q.outro) { const tem = q.multi ? (A[q.k] || []).includes('outro') : A[q.k] === 'outro'; $('#outro-' + q.k).hidden = !tem; $('#x-' + q.outro).value = A[q.outro] || ''; if (!q.multi) $('#acoes-' + q.k).hidden = !tem; }
   });
   function cresce(x) { x.style.height = 'auto'; x.style.height = x.scrollHeight + 'px'; }
 
@@ -468,6 +473,7 @@ const TG_DICT = {
         return;
       }
       A[q.k] = v; pinta(); guarda();
+      if (q.outro && v === 'outro') { if (matchMedia('(hover: hover)').matches) $('#x-' + q.outro).focus(); return; }
       setTimeout(() => { if (atual() === i) go('q' + proxima(i)); }, 220);
       return;
     }
@@ -480,7 +486,7 @@ const TG_DICT = {
         if (curto) { x.focus(); return; }
         A[q.k] = x.value.trim();
       }
-      if (q.outro && (A[q.k] || []).includes('outro')) {
+      if (q.outro && (q.multi ? (A[q.k] || []).includes('outro') : A[q.k] === 'outro')) {
         const x = $('#x-' + q.outro), curto = x.value.trim().replace(/\s+/g, ' ').length < 2;
         x.closest('.input').classList.toggle('bad', curto); $('#e-' + q.outro).classList.toggle('on', curto);
         if (curto) { x.focus(); return; }
@@ -503,7 +509,7 @@ const TG_DICT = {
     const b = $(`[data-next="${i}"]`), err = $('#f-' + Q[i].k), x = $('#x-' + Q[i].k);
     err.classList.remove('on'); enviando = true; b.disabled = true; x.readOnly = true; textos(); TG_LANG.aplica();
     const respostas = Object.fromEntries(visiveis().map(j => [Q[j].k, A[Q[j].k]]));
-    visiveis().forEach(j => { const q = Q[j]; if (q.outro && (A[q.k] || []).includes('outro')) respostas[q.outro] = A[q.outro]; });
+    visiveis().forEach(j => { const q = Q[j]; if (q.outro && (q.multi ? (A[q.k] || []).includes('outro') : A[q.k] === 'outro')) respostas[q.outro] = A[q.outro]; });
     let s = '';
     try { s = demo ? (console.log('prévia:', JSON.stringify(respostas)), 'ok') : await rpc('responder_renovacao', { p_token: token, p_respostas: respostas, p_idioma: TG_LANG.lang }); } catch {}
     enviando = false; b.disabled = false; x.readOnly = false;
