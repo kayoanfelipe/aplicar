@@ -129,13 +129,13 @@
   .input input:disabled { color: var(--muted); }
   .semmed { margin-top: 12px; }
   .note[hidden] { display: none; }
-  .end { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px 12px; }
-  .end > div { grid-column: span 6; }
-  .end .c2 { grid-column: span 2; } .end .c3 { grid-column: span 3; } .end .c4 { grid-column: span 4; }
-  .end.eua .cc, .end.eua .ci { grid-column: span 6; }
-  .end.eua .br, .end:not(.eua) .fx { display: none; }
-  .end .cepst { margin-top: -6px; font-size: 13px; }
-  .end .cepst:empty { display: none; }
+  .endr { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px 12px; }
+  .endr > div { grid-column: span 6; }
+  .endr .c2 { grid-column: span 2; } .endr .c3 { grid-column: span 3; } .endr .c4 { grid-column: span 4; }
+  .endr.eua .cc, .endr.eua .ci { grid-column: span 6; }
+  .endr.eua .br, .endr:not(.eua) .fx { display: none; }
+  .endr .cepst { margin-top: -6px; font-size: 13px; }
+  .endr .cepst:empty { display: none; }
   #x-end_uf, #x-end_estado { text-transform: uppercase; }
   .err.on { display: block; }
   .outro-campo { margin-top: 14px; }
@@ -357,7 +357,7 @@ const TG_DICT = {
   const END = ['end_cep', 'end_rua', 'end_numero', 'end_complemento', 'end_bairro', 'end_cidade', 'end_uf', 'end_estado', 'end_zip'];
   const END_BR = ['end_cep', 'end_rua', 'end_numero', 'end_complemento', 'end_bairro', 'end_cidade', 'end_uf'], END_US = ['end_rua', 'end_complemento', 'end_cidade', 'end_estado', 'end_zip'];
   const fld = (k, l, cls, at) => `<div class="${cls}"><label for="x-${k}">${l}</label><div class="input"><input id="x-${k}" type="text" ${at}></div></div>`;
-  const ENDERECO = `<div class="fields end" id="end">
+  const ENDERECO = `<div class="fields endr" id="end">
       ${fld('end_cep', 'CEP', 'br c3', 'inputmode="numeric" maxlength="9" placeholder="00000-000" autocomplete="postal-code"')}
       <div class="note cepst br" id="cep-st" data-noi18n></div>
       ${fld('end_rua', '<span class="br">Rua</span><span class="fx">Endereço (rua e número)</span>', '', 'maxlength="160" autocomplete="address-line1"')}
