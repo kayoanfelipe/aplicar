@@ -310,8 +310,8 @@ const TG_DICT = {
 "G": "L",
 "GG": "XL",
 "XG": "XXL",
-"Medida do anel (aro)": "Ring size",
-"Ex: 20": "E.g. 20",
+"Medida do anel (aro)": "Ring size (US)",
+"Ex: 20": "E.g. 9",
 "Não tenho a medida": "I don't know my size",
 "A gente envia um medidor para o seu endereço.": "We'll send a ring sizer to your address.",
 "Restrição alimentar": "Dietary restrictions",
@@ -524,6 +524,7 @@ const TG_DICT = {
     (respostas.end_eua ? END_US : END_BR).forEach(k => { respostas[k] = A[k] || ''; });
     respostas.anel_sem_medida = !semAnel && !!A.anel_sem_medida;
     if (respostas.anel_sem_medida || semAnel) respostas.anel = '';
+    else if (TG_LANG.lang === 'en' && respostas.anel && !/us/i.test(respostas.anel)) respostas.anel = respostas.anel.slice(0, 14) + ' (US)'; // medida americana
     let s = '';
     try { s = demo ? (console.log('prévia:', JSON.stringify(respostas)), 'ok') : await rpc('responder_ficha', { p_token: token, p_respostas: respostas, p_idioma: TG_LANG.lang }); } catch {}
     enviando = false; b.disabled = false; x.readOnly = false;
