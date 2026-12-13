@@ -683,8 +683,12 @@ const TG_DICT = {
     if (n) $('#count').textContent = T(`${n} de ${totalEtapas()}`, `${n} of ${totalEtapas()}`);
     const btn = $('#send'); btn.textContent = btn.disabled ? T('Enviando…', 'Sending…') : T('Enviar aplicação', 'Submit application');
     const ta = $('#contribuicao_texto'); $('#conta-contribuicao_texto').textContent = T(`${ta.value.length} de ${ta.maxLength}`, `${ta.value.length} of ${ta.maxLength}`);
+    if (!ddiMexido && !['br', 'us'].includes(answers.mora)) {
+      const c = TG_LANG.lang === 'en' ? '1' : '55';
+      if (pais.value !== c) { pais.value = c; ddi.hidden = true; if (ehBrasil()) mascaraBR(); else mascaraUS(); }
+    }
     $('#pais-cod').textContent = pais.value === 'outro' ? T('Outro', 'Other') : '+' + pais.value;
-    wa.setAttribute('placeholder', ehBrasil() ? '(11) 99999-0000' : T('Número com código de área', 'Number with area code'));
+    wa.setAttribute('placeholder', phWa());
     document.title = T('Aplicar · The Group', 'Apply · The Group');
     if ($('#e-wa').classList.contains('on')) check(); else $('#e-wa').textContent = T('Confira o número, com DDD.', 'Please check the number, including the area code.');
     if ($('#formerr').classList.contains('on')) $('#formerr').classList.remove('on');
@@ -803,13 +807,22 @@ const TG_DICT = {
     if (d.length > 7) out = `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}`;
     wa.value = out;
   };
-  wa.addEventListener('input', () => { if (ehBrasil()) mascaraBR(); });
+  // Estados Unidos (+1), padrão americano (13/12/2026): (305) 555-0100, 10 números.
+  const ehUS = () => pais.value === '1';
+  const mascaraUS = () => {
+    let d = wa.value.replace(/\D/g, '');
+    if (d.startsWith('1')) d = d.slice(1);
+    d = d.slice(0, 10);
+    wa.value = d.length > 6 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : d.length > 3 ? `(${d.slice(0, 3)}) ${d.slice(3)}` : d;
+  };
+  const phWa = () => ehBrasil() ? '(11) 99999-0000' : ehUS() ? '(305) 555-0100' : T('Número com código de área', 'Number with area code');
+  wa.addEventListener('input', () => { if (ehBrasil()) mascaraBR(); else if (ehUS()) mascaraUS(); });
   pais.addEventListener('change', () => {
     const outro = pais.value === 'outro';
     $('#pais-cod').textContent = outro ? T('Outro', 'Other') : '+' + pais.value;
     ddi.hidden = !outro;
-    wa.setAttribute('placeholder', ehBrasil() ? '(11) 99999-0000' : T('Número com código de área', 'Number with area code'));
-    if (ehBrasil()) mascaraBR(); else wa.value = wa.value.replace(/[^\d ]/g, '');
+    wa.setAttribute('placeholder', phWa());
+    if (ehBrasil()) mascaraBR(); else if (ehUS()) mascaraUS(); else wa.value = wa.value.replace(/[^\d ]/g, '');
     wa.closest('.input').classList.remove('bad'); $('#e-wa').classList.remove('on');
     (outro ? ddi : wa).focus();
   });
@@ -819,8 +832,8 @@ const TG_DICT = {
     if (ddiMexido || !['br', 'us'].includes(v)) return;
     pais.value = v === 'us' ? '1' : '55'; ddi.hidden = true;
     $('#pais-cod').textContent = '+' + pais.value;
-    wa.setAttribute('placeholder', ehBrasil() ? '(11) 99999-0000' : T('Número com código de área', 'Number with area code'));
-    if (ehBrasil()) mascaraBR(); else wa.value = wa.value.replace(/[^\d ]/g, '');
+    wa.setAttribute('placeholder', phWa());
+    if (ehBrasil()) mascaraBR(); else if (ehUS()) mascaraUS(); else wa.value = wa.value.replace(/[^\d ]/g, '');
   }
   ddi.addEventListener('input', () => { ddi.value = '+' + ddi.value.replace(/\D/g, '').slice(0, 4); if (ddi.value === '+') ddi.value = ''; wa.closest('.input').classList.remove('bad'); $('#e-wa').classList.remove('on'); });
 
@@ -834,6 +847,11 @@ const TG_DICT = {
       if (d.length === 10 || (d.length === 11 && d[2] !== '9')) return { erro: T('Número incorreto: falta o 9 depois do DDD.', 'Wrong number: the 9 after the area code is missing.') };
       if (d.length !== 11) return { erro: T('Confira o número, com DDD.', 'Please check the number, including the area code.') };
       return { whats: '+55' + d };
+    }
+    if (ehUS()) {
+      if (d.length === 11 && d[0] === '1') d = d.slice(1);
+      if (d.length !== 10) return { erro: T('Confira o número, com o código de área.', 'Please check the number, including the area code.') };
+      return { whats: '+1' + d };
     }
     const cod = pais.value === 'outro' ? ddi.value.replace(/\D/g, '') : pais.value;
     if (!cod) return { erro: T('Escreva o código do país.', 'Please enter the country code.') };
