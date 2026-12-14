@@ -309,12 +309,16 @@ const TG_DICT = {
 "G": "L",
 "GG": "XL",
 "XG": "XXL",
-"Medida do anel (aro)": "Ring size (US)",
+"Medida do dedo para o anel de membro": "Finger size for the member ring (US)",
+"Escreva a medida ou marque \"Não tenho a medida\".": "Enter your size or tap \"I don't know my size\".",
 "Ex: 20": "E.g. 9",
 "Não tenho a medida": "I don't know my size",
 "A gente envia um medidor para o seu endereço.": "We'll send a ring sizer to your address.",
 "Restrição alimentar": "Dietary restrictions",
-"Bebida preferida": "Favorite drink",
+"Suas bebidas preferidas": "Your favorite drinks",
+"Pode ser com ou sem álcool. Liste as que você mais gosta.": "With or without alcohol. List the ones you like most.",
+"Ex: penicillin, vinho tinto, água com gás com limão": "E.g. a Penicillin, red wine, sparkling water with lemon",
+"Ex: nenhuma, sem lactose, vegetariano": "E.g. none, lactose-free, vegetarian",
 "Um marco que você quer comemorar este ano": "A milestone you want to celebrate this year",
 "Ex: lançamento, recorde da operação": "E.g. a launch, a record for your operation",
 "Escreva pelo menos duas letras.": "Please enter at least two letters.",
@@ -344,10 +348,11 @@ const TG_DICT = {
     { k: 'aniversario', t: 'Data de aniversário', campo: 'data', auto: 'bday' },
     { k: 'endereco', t: 'Endereço para entregas', campo: 'endereco' },
     { k: 'camiseta', t: 'Tamanho de camiseta', op: [['PP', 'PP'], ['P', 'P'], ['M', 'M'], ['G', 'G'], ['GG', 'GG'], ['XG', 'XG']] },
-    { k: 'anel', t: 'Medida do anel (aro)', campo: 'texto', ph: 'Ex: 20', max: 20, opcional: true, semMedida: true },
-    { k: 'restricao', t: 'Restrição alimentar', campo: 'area', max: 400, opcional: true },
-    { k: 'bebida', t: 'Bebida preferida', campo: 'texto', max: 120, opcional: true },
-    { k: 'marco', t: 'Um marco que você quer comemorar este ano', campo: 'area', ph: 'Ex: lançamento, recorde da operação', max: 400, opcional: true },
+    // Todas obrigatórias desde 14/12/2026. No anel, vale a medida ou "Não tenho a medida".
+    { k: 'anel', t: 'Medida do dedo para o anel de membro', campo: 'texto', ph: 'Ex: 20', max: 20, semMedida: true },
+    { k: 'restricao', t: 'Restrição alimentar', campo: 'area', ph: 'Ex: nenhuma, sem lactose, vegetariano', max: 400 },
+    { k: 'bebida', t: 'Suas bebidas preferidas', sub: 'Pode ser com ou sem álcool. Liste as que você mais gosta.', campo: 'area', ph: 'Ex: penicillin, vinho tinto, água com gás com limão', max: 400 },
+    { k: 'marco', t: 'Um marco que você quer comemorar este ano', campo: 'area', ph: 'Ex: lançamento, recorde da operação', max: 400 },
   ];
   // Endereço para entregas: a pílula decide o formato (regra do Kayoan, 13/12/2026). Português: padrão brasileiro, os mesmos
   // campos da ficha na central (o CEP busca rua, bairro, cidade e UF no ViaCEP). Inglês: padrão americano (street address,
@@ -385,7 +390,7 @@ const TG_DICT = {
     <h1 id="t-${q.k}">${q.t}</h1>
     ${q.sub ? `<p class="sub">${q.sub}</p>` : '<p class="sub"></p>'}
     ${q.op ? `<div class="options">${q.op.map(([v, l]) => `<button type="button" class="opt" data-i="${i}" data-v="${v}" aria-pressed="false">${l} ${SETA}</button>`).join('')}</div>` : ''}
-    ${campo ? `<div class="fields"><div>${q.label ? `<label for="x-${q.k}">${q.label}</label>` : ''}<div class="input">${campo}</div><div class="err" id="e-${q.k}">${q.campo === 'data' ? 'Informe a data completa.' : 'Escreva pelo menos duas letras.'}</div></div></div>` : ''}
+    ${campo ? `<div class="fields"><div>${q.label ? `<label for="x-${q.k}">${q.label}</label>` : ''}<div class="input">${campo}</div><div class="err" id="e-${q.k}">${q.campo === 'data' ? 'Informe a data completa.' : q.semMedida ? 'Escreva a medida ou marque "Não tenho a medida".' : 'Escreva pelo menos duas letras.'}</div></div></div>` : ''}
     ${q.campo === 'endereco' ? ENDERECO : ''}
     ${q.semMedida ? `<button type="button" class="opt optm semmed" id="semmed" aria-pressed="false">Não tenho a medida ${CHECK}</button><p class="note" id="semmed-nota" hidden>A gente envia um medidor para o seu endereço.</p>` : ''}
     ${q.op ? '' : `<div class="actions"><button type="button" class="btn" data-next="${i}">Continuar</button><div class="formerr" id="f-${q.k}">Não foi possível enviar. Confira a internet e tente de novo.</div></div>`}
@@ -496,7 +501,7 @@ const TG_DICT = {
       if (q.campo === 'endereco') { if (!confereEnd()) return; }
       else if (q.campo) {
         const x = $('#x-' + q.k), v = x.value.trim().replace(/[ \t]+/g, ' ');
-        const ruim = q.campo === 'data' ? !isoOk(v) : !q.opcional && v.length < 2;
+        const ruim = q.campo === 'data' ? !isoOk(v) : q.semMedida ? !A.anel_sem_medida && !v : !q.opcional && v.length < 2;
         x.closest('.input').classList.toggle('bad', ruim); $('#e-' + q.k).classList.toggle('on', ruim);
         if (ruim) { x.focus(); return; }
         A[q.k] = v; guarda();
