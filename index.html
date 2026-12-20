@@ -641,6 +641,38 @@ const TG_DICT = {
     if (!nome || etapasVistas.has(id)) return;
     etapasVistas.add(id);
     try { window.fbq && fbq('trackCustom', nome); } catch (_) {}
+    conta(METRICA[id]);
+    if (id === 'mora' && convidadoPor) conta('q_canal'); // convidado pula "Como chegou": conta como passou
+  }
+
+  // Métricas da central (20/12/2026): o banco guarda só a contagem por dia (rpc/conta, migração 154),
+  // sem nada de quem responde. Uma vez por etapa por aba. A prévia local nunca conta.
+  const METRICA = {
+    '1': 'q_entrou', 'anuncios': 'q_anuncios', '2': 'q_papel', '4': 'q_fat', 'no-rev': 'q_recusado_fat',
+    'total': 'q_total', 'opera': 'q_opera', 'contrib': 'q_agrega', '5': 'q_canal', 'mora': 'q_pais', '6': 'q_contato',
+    '6-erro': 'q_campos_erro', '6-enviando': 'q_enviar', '6-falha': 'q_falha',
+  };
+  // De onde a pessoa veio: convite, app, utm do link, "de" que o site passa ou o site anterior.
+  const ORIGEM = (() => {
+    try { const o = sessionStorage.getItem('tg_o'); if (o) return o; } catch (_) {}
+    const lim = v => String(v || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40);
+    const src = lim(params.get('utm_source')), med = lim(params.get('utm_medium'));
+    let ref = ''; try { ref = new URL(document.referrer).hostname; } catch (_) {}
+    const o = lim(tokenConvite ? 'convite' : origem === 'app' ? 'app' : src ? (med ? src + '-' + med : src) : lim(params.get('de'))
+      || (/(^|\.)instagram\./.test(ref) ? 'instagram' : /(^|\.)(facebook|fb)\./.test(ref) ? 'facebook' : /(^|\.)google\./.test(ref) ? 'google'
+        : /(^|\.)ogrupo\.com\.br$/.test(ref) ? 'site' : ref ? 'outro' : params.get('fbclid') ? 'meta' : 'direto')) || 'direto';
+    try { sessionStorage.setItem('tg_o', o); } catch (_) {}
+    return o;
+  })();
+  const contados = new Set();
+  function conta(chave) {
+    if (!chave || local || contados.has(chave)) return;
+    contados.add(chave);
+    try { if (sessionStorage.getItem('tg_' + chave)) return; sessionStorage.setItem('tg_' + chave, '1'); } catch (_) {}
+    try {
+      fetch(`${SUPABASE_URL}/rest/v1/rpc/conta`, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY },
+        body: JSON.stringify({ p_chave: chave, p_origem: ORIGEM }) }).catch(() => {});
+    } catch (_) {}
   }
 
   function go(id) { trail.push(id); show(id); marcaEtapa(id); }
@@ -704,6 +736,7 @@ const TG_DICT = {
   document.querySelectorAll('.optm').forEach(o => o.addEventListener('click', ev => {
     ev.stopPropagation();
     const campo = o.dataset.m, v = o.dataset.v, l = answers[campo];
+    if (campo === 'mercados') conta('q_comecou');
     let novo = l.includes(v) ? l.filter(x => x !== v) : [...l, v];
     answers[campo] = novo;
     pintaMulti(campo);
@@ -927,6 +960,8 @@ const TG_DICT = {
           ...comum,
           p_canal: answers.canal, p_indicado_por: answers.canal === 'indicacao' ? answers.indicado_por : null,
           p_origem: origem,
+          p_utm_source: params.get('utm_source') || null, p_utm_medium: params.get('utm_medium') || null,
+          p_utm_campaign: params.get('utm_campaign') || null, p_veio_de: ORIGEM,
         }),
       });
       if (!res.ok) {
